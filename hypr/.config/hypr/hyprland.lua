@@ -74,4 +74,8 @@ hl.window_rule({ name = "zed", match = { class = "dev.zed.Zed" }, workspace = "2
 hl.window_rule({ name = "navegadores", match = { class = "(zen.*|brave-browser|chromium-browser)" }, workspace = "3" })
 hl.window_rule({ name = "obsidian", match = { class = "(obsidian|md.obsidian.Obsidian)" }, workspace = "4" })
 
+-- Programas de terminal abertos pelo launcher (yazi, btop...): janela própria no
+-- workspace atual, em vez de irem para o do Ghostty.
+hl.window_rule({ name = "tui", match = { class = "com.gregio.tui" }, float = true, center = true, size = "(monitor_w*0.8) (monitor_h*0.8)" })
+
 require("binds")

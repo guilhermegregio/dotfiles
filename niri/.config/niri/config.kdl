@@ -37,6 +37,13 @@ debug {
     render-drm-device "/dev/dri/intel-render"
 }
 
+// Acentos direto pelo Wayland, sem o IBus do GNOME.
+environment {
+    GTK_IM_MODULE "wayland"
+    QT_IM_MODULE null
+    XMODIFIERS null
+}
+
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Imagens/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -100,7 +107,17 @@ window-rule {
     open-on-workspace "notas"
 }
 
+// Programas de terminal abertos pelo launcher.
+window-rule {
+    match app-id="^com.gregio.tui$"
+    open-floating true
+    default-column-width { proportion 0.8; }
+    default-window-height { proportion 0.8; }
+}
+
 binds {
+    XF86LaunchA { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
+    XF86LaunchB { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
     Mod+Return { spawn "ghostty"; }
     Mod+D      { spawn "fuzzel"; }
     Mod+Q      { close-window; }

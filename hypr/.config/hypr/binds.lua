@@ -26,6 +26,10 @@ hl.bind(M .. "Tab", hl.dsp.focus({ workspace = "previous" }))
 hl.bind(M .. "Z", hl.dsp.window.fullscreen())
 hl.bind(M .. "Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(M .. "E", hl.dsp.layout("togglesplit"))
+-- Keychron: F3 (janelas) e F4 (grade), com a fileira de cima em modo mídia.
+hl.bind("XF86LaunchA", run("$HOME/.config/tiling/janelas.sh"))
+hl.bind("XF86LaunchB", run("$HOME/.config/tiling/clipboard.sh"))
+
 -- Abas, como o `tabbed` do i3. Super+H/L também passa por elas antes de sair do grupo.
 hl.bind(M .. "W", hl.dsp.group.toggle())
 hl.bind(M .. "code:49", hl.dsp.group.next()) -- a tecla do acento grave, acima do Tab
@@ -77,7 +81,7 @@ end)
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-hl.bind("Print", run([[grim -g "$(slurp)" - | wl-copy]]))
+hl.bind("Print", run("$HOME/.config/tiling/captura.sh"))
 hl.bind("SHIFT + Print", run("grim - | wl-copy"))
 
 local sempre = { locked = true, repeating = true }

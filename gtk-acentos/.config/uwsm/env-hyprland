@@ -1,0 +1,3 @@
+# Só na sessão Hyprland: acentos direto pelo Wayland, sem o IBus do GNOME.
+export GTK_IM_MODULE=wayland
+unset QT_IM_MODULE XMODIFIERS
