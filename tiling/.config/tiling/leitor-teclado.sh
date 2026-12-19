@@ -3,7 +3,7 @@
 # root). Vigia o processo, não o quadrinho: avisa mesmo se outro programa o ligar.
 # `fechar` encerra o quadrinho; se não for ele, diz quem ligou.
 quem() { ps -o comm= -p "$(ps -o ppid= -p "$1" | tr -d ' ')" 2>/dev/null; }
-leitor() { pgrep -o -f 'bin/showmethekey-cli'; }
+leitor() { pgrep -u root -o -f 'bin/showmethekey-cli'; }
 if [ "${1:-}" = fechar ]; then
   pkill -f 'bin/.?mostra-teclas' && exit 0
   p=$(leitor) && notify-send -u critical 'O teclado está sendo lido' "Não foi o quadrinho. Quem ligou: $(quem "$p") (processo $p)."
