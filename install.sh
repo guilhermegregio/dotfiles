@@ -9,13 +9,15 @@ cd "$(dirname "$0")"
 
 COMMON=(starship ghostty btop nvim herdr zed gh-dash television)
 MACOS=(aerospace)     # o WM é só do mac
-LINUX=(hypr niri waybar fuzzel mako) # sessões tiling; só o ASUS as instala
+LINUX=()
+ASUS=(hypr niri waybar fuzzel mako) # sessões tiling, só nesta máquina
 
 pkgs=("${COMMON[@]}")
 case "$(uname -s)" in
   Darwin) pkgs+=("${MACOS[@]}") ;;
   Linux)  pkgs+=("${LINUX[@]}") ;;
 esac
+if [ "$(uname -n)" = gregio-asus-tuf-f15 ]; then pkgs+=("${ASUS[@]}"); fi
 
 echo "stow: ${pkgs[*]}"
 stow "$@" "${pkgs[@]}"
