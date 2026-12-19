@@ -147,25 +147,25 @@ binds {
     Mod+Shift+L { move-column-right; }
 
     Alt+1 { focus-workspace "term"; }
-    Alt+Ctrl+1 { move-window-to-workspace "term" focus=false; }
+    Alt+Shift+1 { move-window-to-workspace "term" focus=false; }
     Alt+2 { focus-workspace "code"; }
-    Alt+Ctrl+2 { move-window-to-workspace "code" focus=false; }
+    Alt+Shift+2 { move-window-to-workspace "code" focus=false; }
     Alt+3 { focus-workspace "web"; }
-    Alt+Ctrl+3 { move-window-to-workspace "web" focus=false; }
+    Alt+Shift+3 { move-window-to-workspace "web" focus=false; }
     Alt+4 { focus-workspace "notas"; }
-    Alt+Ctrl+4 { move-window-to-workspace "notas" focus=false; }
+    Alt+Shift+4 { move-window-to-workspace "notas" focus=false; }
     Alt+5 { focus-workspace "w5"; }
-    Alt+Ctrl+5 { move-window-to-workspace "w5" focus=false; }
+    Alt+Shift+5 { move-window-to-workspace "w5" focus=false; }
     Alt+6 { focus-workspace "w6"; }
-    Alt+Ctrl+6 { move-window-to-workspace "w6" focus=false; }
+    Alt+Shift+6 { move-window-to-workspace "w6" focus=false; }
     Alt+7 { focus-workspace "w7"; }
-    Alt+Ctrl+7 { move-window-to-workspace "w7" focus=false; }
+    Alt+Shift+7 { move-window-to-workspace "w7" focus=false; }
     Alt+8 { focus-workspace "w8"; }
-    Alt+Ctrl+8 { move-window-to-workspace "w8" focus=false; }
+    Alt+Shift+8 { move-window-to-workspace "w8" focus=false; }
     Alt+9 { focus-workspace "w9"; }
-    Alt+Ctrl+9 { move-window-to-workspace "w9" focus=false; }
+    Alt+Shift+9 { move-window-to-workspace "w9" focus=false; }
     Alt+0 { focus-workspace "w10"; }
-    Alt+Ctrl+0 { move-window-to-workspace "w10" focus=false; }
+    Alt+Shift+0 { move-window-to-workspace "w10" focus=false; }
     Mod+Tab { focus-workspace-previous; }
 
     Mod+Z     { fullscreen-window; }

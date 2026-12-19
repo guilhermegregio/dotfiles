@@ -19,7 +19,7 @@ end
 
 for i = 1, 10 do
     hl.bind("ALT + " .. (i % 10), hl.dsp.focus({ workspace = i }))
-    hl.bind("ALT + CTRL + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
+    hl.bind("ALT + SHIFT + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
 end
 hl.bind(M .. "Tab", hl.dsp.focus({ workspace = "previous" }))
 
