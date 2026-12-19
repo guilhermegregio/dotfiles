@@ -115,6 +115,16 @@ window-rule {
     default-window-height { proportion 0.8; }
 }
 
+// Quadrinho dos atalhos (Mod+P).
+window-rule {
+    match app-id="^one.alynx.showmethekey$"
+    open-floating true
+    open-focused false
+    default-column-width { fixed 600; }
+    default-window-height { fixed 100; }
+    default-floating-position x=0 y=40 relative-to="bottom"
+}
+
 binds {
     XF86LaunchA { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
     XF86LaunchB { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }

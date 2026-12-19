@@ -121,7 +121,7 @@
     "return-type": "json",
     "interval": "once",
     "signal": 9,
-    "format": "\uf111  {text}",
+    "format": "{text}",
     "on-click": "$HOME/.config/tiling/gravar.sh"
   }
 }

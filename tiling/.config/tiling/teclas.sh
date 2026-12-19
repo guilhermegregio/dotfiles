@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Liga e desliga a exibição das teclas apertadas. Mostra tudo, inclusive senhas.
-pkill -x wshowkeys && exit 0
-command -v wshowkeys >/dev/null || { notify-send 'Mostrar teclas' 'Falta instalar o wshowkeys (rebuild).'; exit 1; }
-notify-send -t 2500 'Mostrando as teclas' 'Senhas digitadas também aparecem. Super+P desliga.'
-exec wshowkeys -a bottom -m 60 -t 1500 -F 'JetBrainsMono Nerd Font 28' -b '#1e1e2eee' -f '#cdd6f4ff' -s '#cba6f7ff'
+# Liga e desliga o quadrinho que mostra atalhos na tela. Só combinações: letras
+# digitadas não aparecem. Super + arrastar move a janela.
+if pkill -f 'showmethekey-gtk'; then exit 0; fi
+command -v showmethekey-gtk >/dev/null || { notify-send 'Mostrar atalhos' 'Falta instalar o showmethekey (rebuild).'; exit 1; }
+p() { dconf write "/one/alynx/showmethekey/$1" "$2"; }
+p first-time false; p hide-visible true; p show-mouse false; p mode "'composed'"
+p timeout 1500.0; p alignment "'center'"; p width 600.0; p height 70.0
+p key-color "'rgb(203,166,247)'"; p layout "'us'"; p variant "'intl'"
+p clickable true; p clickable-modifier "'none'"; p paused-modifier "'none'"
+exec showmethekey-gtk --no-app-win
