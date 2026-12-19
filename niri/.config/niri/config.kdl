@@ -12,6 +12,9 @@ input {
         tap
         natural-scroll
     }
+    mouse {
+        natural-scroll
+    }
     focus-follows-mouse max-scroll-amount="0%"
 }
 
@@ -58,6 +61,7 @@ layout {
 spawn-at-startup "sh" "-c" "exec swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png"
 spawn-at-startup "sh" "-c" "exec waybar -c $HOME/.config/waybar/niri.jsonc"
 spawn-at-startup "mako"
+spawn-at-startup "sh" "-c" "exec $HOME/.config/tiling/clipboard.sh iniciar"
 spawn-at-startup "/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1"
 // Bloqueia só ao suspender; não há bloqueio por inatividade.
 spawn-at-startup "sh" "-c" "exec swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh"
@@ -65,9 +69,9 @@ spawn-at-startup "sh" "-c" "exec swayidle -w before-sleep $HOME/.config/hypr/blo
 // Nomeados para terem lugar fixo; sem nome, o niri cria e some com eles.
 workspace "term"
 workspace "code"
-workspace "chat"
-workspace "docs"
 workspace "web"
+workspace "notas"
+workspace "w5"
 workspace "w6"
 workspace "w7"
 workspace "w8"
@@ -88,7 +92,12 @@ window-rule {
 }
 window-rule {
     match app-id="^zen"
+    match app-id="^(brave-browser|chromium-browser)$"
     open-on-workspace "web"
+}
+window-rule {
+    match app-id="^(obsidian|md.obsidian.Obsidian)$"
+    open-on-workspace "notas"
 }
 
 binds {
@@ -96,7 +105,19 @@ binds {
     Mod+D      { spawn "fuzzel"; }
     Mod+Q      { close-window; }
     Mod+Escape { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
-    Mod+Shift+E { quit; }
+    Mod+Shift+E { spawn-sh "$HOME/.config/tiling/energia.sh"; }
+    Mod+A       { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
+    Mod+V       { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
+    Mod+Shift+V { spawn-sh "$HOME/.config/tiling/clipboard.sh limpar"; }
+
+    // Posições prontas: a janela vira flutuante. Mod+Space a devolve.
+    Mod+Ctrl+H { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 50% 100%"; }
+    Mod+Ctrl+L { spawn-sh "$HOME/.config/tiling/encaixa.sh 50% 0% 50% 100%"; }
+    Mod+Ctrl+K { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 100% 50%"; }
+    Mod+Ctrl+J { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 50% 100% 50%"; }
+    Mod+Ctrl+5 { spawn-sh "$HOME/.config/tiling/encaixa.sh 25% 25% 50% 50%"; }
+    Mod+Ctrl+8 { spawn-sh "$HOME/.config/tiling/encaixa.sh 10% 10% 80% 80%"; }
+    Mod+Ctrl+C { center-window; }
 
     // h/l andam entre colunas; j/k entre janelas da mesma coluna.
     Mod+H { focus-column-left; }
@@ -112,12 +133,12 @@ binds {
     Mod+Shift+1 { move-window-to-workspace "term" focus=false; }
     Mod+2 { focus-workspace "code"; }
     Mod+Shift+2 { move-window-to-workspace "code" focus=false; }
-    Mod+3 { focus-workspace "chat"; }
-    Mod+Shift+3 { move-window-to-workspace "chat" focus=false; }
-    Mod+4 { focus-workspace "docs"; }
-    Mod+Shift+4 { move-window-to-workspace "docs" focus=false; }
-    Mod+5 { focus-workspace "web"; }
-    Mod+Shift+5 { move-window-to-workspace "web" focus=false; }
+    Mod+3 { focus-workspace "web"; }
+    Mod+Shift+3 { move-window-to-workspace "web" focus=false; }
+    Mod+4 { focus-workspace "notas"; }
+    Mod+Shift+4 { move-window-to-workspace "notas" focus=false; }
+    Mod+5 { focus-workspace "w5"; }
+    Mod+Shift+5 { move-window-to-workspace "w5" focus=false; }
     Mod+6 { focus-workspace "w6"; }
     Mod+Shift+6 { move-window-to-workspace "w6" focus=false; }
     Mod+7 { focus-workspace "w7"; }

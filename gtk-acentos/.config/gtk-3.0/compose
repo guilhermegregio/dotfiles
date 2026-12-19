@@ -1,0 +1,4 @@
+# Acento + c = ç. O GTK do nixpkgs procura as regras do pt_BR num caminho que
+# não existe e cai na tabela genérica, que dá ć. No GNOME o IBus mascara isso.
+<dead_acute> <c> : "ç" ccedilla
+<dead_acute> <C> : "Ç" Ccedilla

@@ -1,6 +1,6 @@
 {
   "include": ["~/.config/waybar/comum.jsonc"],
-  "modules-left": ["hyprland/workspaces", "hyprland/submap"],
+  "modules-left": ["hyprland/workspaces", "wlr/taskbar", "hyprland/submap"],
   "modules-center": ["hyprland/window"],
   "hyprland/window": { "max-length": 60 }
 }

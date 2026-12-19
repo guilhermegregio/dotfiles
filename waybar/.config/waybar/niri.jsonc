@@ -1,6 +1,6 @@
 {
   "include": ["~/.config/waybar/comum.jsonc"],
-  "modules-left": ["niri/workspaces"],
+  "modules-left": ["niri/workspaces", "wlr/taskbar"],
   "modules-center": ["niri/window"],
   "niri/window": { "max-length": 60 },
   "niri/workspaces": { "format": "{index}" }

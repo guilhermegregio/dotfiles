@@ -7,7 +7,10 @@ hl.bind(M .. "Return", run("ghostty"))
 hl.bind(M .. "D", run("fuzzel"))
 hl.bind(M .. "Q", hl.dsp.window.close())
 hl.bind(M .. "Escape", run("$HOME/.config/hypr/bloqueia.sh"))
-hl.bind(S .. "E", hl.dsp.exit())
+hl.bind(S .. "E", run("$HOME/.config/tiling/energia.sh"))
+hl.bind(M .. "A", run("$HOME/.config/tiling/janelas.sh")) -- todos os apps abertos
+hl.bind(M .. "V", run("$HOME/.config/tiling/clipboard.sh"))
+hl.bind(S .. "V", run("$HOME/.config/tiling/clipboard.sh limpar"))
 
 for tecla, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
     hl.bind(M .. tecla, hl.dsp.focus({ direction = dir }))
@@ -23,7 +26,38 @@ hl.bind(M .. "Tab", hl.dsp.focus({ workspace = "previous" }))
 hl.bind(M .. "Z", hl.dsp.window.fullscreen())
 hl.bind(M .. "Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(M .. "E", hl.dsp.layout("togglesplit"))
-hl.bind(M .. "W", hl.dsp.group.toggle()) -- abas, como o `tabbed` do i3
+-- Abas, como o `tabbed` do i3. Super+H/L também passa por elas antes de sair do grupo.
+hl.bind(M .. "W", hl.dsp.group.toggle())
+hl.bind(M .. "code:49", hl.dsp.group.next()) -- a tecla do acento grave, acima do Tab
+hl.bind(S .. "code:49", hl.dsp.group.prev())
+
+-- Posições prontas: a janela vira flutuante e ocupa uma fração da área útil.
+-- Super+Space a devolve para o tiling.
+local C = "SUPER + CTRL + "
+local function encaixa(x, y, w, h)
+    return function()
+        local jan, mon = hl.get_active_window(), hl.get_active_monitor()
+        if not jan or not mon then return end
+        local alvo, folga, barra = "address:" .. jan.address, 12, mon.reserved.top
+        local larg, alt = mon.width / mon.scale, mon.height / mon.scale - barra
+        hl.dispatch(hl.dsp.window.float({ action = "enable", window = alvo }))
+        hl.dispatch(hl.dsp.window.resize({
+            x = math.floor(larg * w - 2 * folga), y = math.floor(alt * h - 2 * folga),
+            relative = false, window = alvo,
+        }))
+        hl.dispatch(hl.dsp.window.move({
+            x = math.floor(mon.x + larg * x + folga), y = math.floor(mon.y + barra + alt * y + folga),
+            relative = false, window = alvo,
+        }))
+    end
+end
+hl.bind(C .. "H", encaixa(0, 0, 0.5, 1))
+hl.bind(C .. "L", encaixa(0.5, 0, 0.5, 1))
+hl.bind(C .. "K", encaixa(0, 0, 1, 0.5))
+hl.bind(C .. "J", encaixa(0, 0.5, 1, 0.5))
+hl.bind(C .. "5", encaixa(0.25, 0.25, 0.5, 0.5))
+hl.bind(C .. "8", encaixa(0.1, 0.1, 0.8, 0.8))
+hl.bind(C .. "C", hl.dsp.window.center())
 
 local function redimensiona(x, y)
     return hl.dsp.window.resize({ x = x, y = y, relative = true })

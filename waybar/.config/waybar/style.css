@@ -17,3 +17,6 @@ window#waybar { background: rgba(30, 30, 46, 0.92); color: #cdd6f4; }
 #battery { color: #f9e2af; }
 #battery.critical { color: #f38ba8; }
 #clock { color: #cba6f7; }
+#taskbar button { padding: 0 6px; border-radius: 0; box-shadow: none; }
+#taskbar button.active { background: #45475a; }
+#custom-energia { padding: 0 14px 0 10px; color: #f38ba8; }

@@ -14,6 +14,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png")
     hl.exec_cmd("waybar -c $HOME/.config/waybar/hyprland.jsonc")
     hl.exec_cmd("mako")
+    hl.exec_cmd("$HOME/.config/tiling/clipboard.sh iniciar")
     hl.exec_cmd("/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1")
     -- Bloqueia só ao suspender; não há bloqueio por inatividade.
     hl.exec_cmd("swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh")
@@ -43,7 +44,20 @@ hl.config({
         kb_variant = "intl",
         kb_options = "lv3:caps_switch",
         follow_mouse = 1,
+        natural_scroll = true, -- mouse, igual ao GNOME; o touchpad é à parte
         touchpad = { natural_scroll = true },
+    },
+    binds = { movefocus_cycles_groupfirst = true },
+    group = {
+        col = { border_active = "rgba(cba6f7ff)", border_inactive = "rgba(45475aff)" },
+        groupbar = {
+            font_size = 12,
+            height = 22,
+            gradients = true,
+            text_color = "rgba(1e1e2eff)",
+            text_color_inactive = "rgba(cdd6f4ff)",
+            col = { active = "rgba(cba6f7ff)", inactive = "rgba(313244ff)" },
+        },
     },
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
 })
@@ -54,9 +68,10 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "rapida"
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
--- Mesmos lugares do AeroSpace.
+-- Lugar fixo: 1 terminal, 2 editor, 3 navegadores, 4 notas.
 hl.window_rule({ name = "ghostty", match = { class = "com.mitchellh.ghostty" }, workspace = "1" })
 hl.window_rule({ name = "zed", match = { class = "dev.zed.Zed" }, workspace = "2" })
-hl.window_rule({ name = "zen", match = { class = "zen.*" }, workspace = "5" })
+hl.window_rule({ name = "navegadores", match = { class = "(zen.*|brave-browser|chromium-browser)" }, workspace = "3" })
+hl.window_rule({ name = "obsidian", match = { class = "(obsidian|md.obsidian.Obsidian)" }, workspace = "4" })
 
 require("binds")
