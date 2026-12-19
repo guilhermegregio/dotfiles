@@ -1,0 +1,7 @@
+{
+  "include": ["~/.config/waybar/comum.jsonc"],
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["niri/window"],
+  "niri/window": { "max-length": 60 },
+  "niri/workspaces": { "format": "{index}" }
+}

@@ -1,0 +1,146 @@
+// niri: colunas que rolam na horizontal. Mesmos atalhos do Hyprland.
+input {
+    keyboard {
+        xkb {
+            // Igual ao xkb e ao dconf do gregioos: CapsLock é AltGr.
+            layout "us"
+            variant "intl"
+            options "lv3:caps_switch"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+output "eDP-1" {
+    mode "1920x1080@144.000"
+    position x=0 y=0
+}
+output "HDMI-A-1" {
+    scale 1
+    position x=1920 y=0
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}
+
+prefer-no-csd
+hotkey-overlay { skip-at-startup; }
+screenshot-path "~/Imagens/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+layout {
+    gaps 10
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    focus-ring { off; }
+    border {
+        width 2
+        active-gradient from="#cba6f7" to="#89b4fa" angle=45
+        inactive-color "#45475a"
+    }
+}
+
+spawn-at-startup "sh" "-c" "exec swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png"
+spawn-at-startup "sh" "-c" "exec waybar -c $HOME/.config/waybar/niri.jsonc"
+spawn-at-startup "mako"
+
+// Nomeados para terem lugar fixo; sem nome, o niri cria e some com eles.
+workspace "term"
+workspace "code"
+workspace "chat"
+workspace "docs"
+workspace "web"
+workspace "w6"
+workspace "w7"
+workspace "w8"
+workspace "w9"
+workspace "w10"
+
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    open-on-workspace "term"
+}
+window-rule {
+    match app-id="^dev.zed.Zed$"
+    open-on-workspace "code"
+}
+window-rule {
+    match app-id="^zen"
+    open-on-workspace "web"
+}
+
+binds {
+    Mod+Return { spawn "ghostty"; }
+    Mod+D      { spawn "fuzzel"; }
+    Mod+Q      { close-window; }
+    Mod+Escape { spawn "hyprlock"; }
+    Mod+Shift+E { quit; }
+
+    // h/l andam entre colunas; j/k entre janelas da mesma coluna.
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+1 { focus-workspace "term"; }
+    Mod+Shift+1 { move-window-to-workspace "term" focus=false; }
+    Mod+2 { focus-workspace "code"; }
+    Mod+Shift+2 { move-window-to-workspace "code" focus=false; }
+    Mod+3 { focus-workspace "chat"; }
+    Mod+Shift+3 { move-window-to-workspace "chat" focus=false; }
+    Mod+4 { focus-workspace "docs"; }
+    Mod+Shift+4 { move-window-to-workspace "docs" focus=false; }
+    Mod+5 { focus-workspace "web"; }
+    Mod+Shift+5 { move-window-to-workspace "web" focus=false; }
+    Mod+6 { focus-workspace "w6"; }
+    Mod+Shift+6 { move-window-to-workspace "w6" focus=false; }
+    Mod+7 { focus-workspace "w7"; }
+    Mod+Shift+7 { move-window-to-workspace "w7" focus=false; }
+    Mod+8 { focus-workspace "w8"; }
+    Mod+Shift+8 { move-window-to-workspace "w8" focus=false; }
+    Mod+9 { focus-workspace "w9"; }
+    Mod+Shift+9 { move-window-to-workspace "w9" focus=false; }
+    Mod+0 { focus-workspace "w10"; }
+    Mod+Shift+0 { move-window-to-workspace "w10" focus=false; }
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+Z     { fullscreen-window; }
+    Mod+Space { toggle-window-floating; }
+    Mod+W     { toggle-column-tabbed-display; }
+    Mod+R     { switch-preset-column-width; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // Só do niri: empilhar na coluna ao lado e ver tudo de cima.
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+O { toggle-overview; }
+
+    Print       { screenshot; }
+    Shift+Print { screenshot-screen; }
+
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute         allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+}
