@@ -5,6 +5,8 @@ hl.monitor({ output = tela.interna, mode = "1920x1080@144", position = "0x0", sc
 hl.monitor({ output = tela.tv, mode = "preferred", position = "1920x0", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
+-- Intel desenha; a NVIDIA entra na lista porque a HDMI sai dela.
+hl.env("AQ_DRM_DEVICES", "/dev/dri/intel:/dev/dri/nvidia")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 
@@ -12,6 +14,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png")
     hl.exec_cmd("waybar -c $HOME/.config/waybar/hyprland.jsonc")
     hl.exec_cmd("mako")
+    hl.exec_cmd("/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1")
+    -- Bloqueia só ao suspender; não há bloqueio por inatividade.
+    hl.exec_cmd("swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh")
 end)
 
 hl.config({

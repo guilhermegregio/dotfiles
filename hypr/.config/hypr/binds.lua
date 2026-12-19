@@ -6,7 +6,7 @@ local run = hl.dsp.exec_cmd
 hl.bind(M .. "Return", run("ghostty"))
 hl.bind(M .. "D", run("fuzzel"))
 hl.bind(M .. "Q", hl.dsp.window.close())
-hl.bind(M .. "Escape", run("hyprlock"))
+hl.bind(M .. "Escape", run("$HOME/.config/hypr/bloqueia.sh"))
 hl.bind(S .. "E", hl.dsp.exit())
 
 for tecla, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
@@ -51,5 +51,8 @@ hl.bind("XF86AudioRaiseVolume", run("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 
 hl.bind("XF86AudioLowerVolume", run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), sempre)
 hl.bind("XF86AudioMute", run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", run("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+hl.bind("XF86AudioPlay", run("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext", run("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", run("playerctl previous"), { locked = true })
 hl.bind("XF86MonBrightnessUp", run("brightnessctl set 5%+"), sempre)
 hl.bind("XF86MonBrightnessDown", run("brightnessctl set 5%-"), sempre)

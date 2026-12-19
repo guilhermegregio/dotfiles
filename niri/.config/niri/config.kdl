@@ -29,6 +29,11 @@ cursor {
     xcursor-size 24
 }
 
+// Intel desenha; a NVIDIA só é usada para a HDMI.
+debug {
+    render-drm-device "/dev/dri/intel-render"
+}
+
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Imagens/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -53,6 +58,9 @@ layout {
 spawn-at-startup "sh" "-c" "exec swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png"
 spawn-at-startup "sh" "-c" "exec waybar -c $HOME/.config/waybar/niri.jsonc"
 spawn-at-startup "mako"
+spawn-at-startup "/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1"
+// Bloqueia só ao suspender; não há bloqueio por inatividade.
+spawn-at-startup "sh" "-c" "exec swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh"
 
 // Nomeados para terem lugar fixo; sem nome, o niri cria e some com eles.
 workspace "term"
@@ -87,7 +95,7 @@ binds {
     Mod+Return { spawn "ghostty"; }
     Mod+D      { spawn "fuzzel"; }
     Mod+Q      { close-window; }
-    Mod+Escape { spawn "hyprlock"; }
+    Mod+Escape { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
     Mod+Shift+E { quit; }
 
     // h/l andam entre colunas; j/k entre janelas da mesma coluna.
@@ -141,6 +149,9 @@ binds {
     XF86AudioLowerVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
     XF86AudioMute         allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute      allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay         allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
 }
