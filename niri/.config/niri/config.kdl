@@ -195,6 +195,7 @@ binds {
     Mod+Shift+4 { screenshot; }
     Mod+Shift+5 { spawn-sh "$HOME/.config/tiling/gravar.sh"; }
     Mod+P       { spawn-sh "$HOME/.config/tiling/teclas.sh"; }
+    Mod+Shift+P { spawn-sh "$HOME/.config/tiling/teclas.sh alterna"; }
     Print       { screenshot; }
     Shift+Print { screenshot-screen; }
 
