@@ -7,7 +7,8 @@
   "spacing": 0,
   "modules-center": [
     "clock",
-    "custom/gravando"
+    "custom/gravando",
+    "custom/leitor"
   ],
   "modules-right": [
     "group/sistema",
@@ -123,5 +124,12 @@
     "signal": 9,
     "format": "{text}",
     "on-click": "$HOME/.config/tiling/gravar.sh"
+  },
+  "custom/leitor": {
+    "exec": "$HOME/.config/tiling/leitor-teclado.sh",
+    "return-type": "json",
+    "restart-interval": 2,
+    "format": "{text}",
+    "on-click": "$HOME/.config/tiling/leitor-teclado.sh fechar"
   }
 }
