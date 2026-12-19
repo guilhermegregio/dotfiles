@@ -78,6 +78,16 @@ hl.define_submap("resize", function()
     hl.bind("Escape", hl.dsp.submap("reset"))
 end)
 
+-- Tira e devolve os espaços entre as janelas, com cantos e borda.
+local sem_folga = false
+hl.bind(M .. "G", function()
+    sem_folga = not sem_folga
+    hl.config({
+        general = { gaps_in = sem_folga and 0 or 5, gaps_out = sem_folga and 0 or 10, border_size = sem_folga and 1 or 2 },
+        decoration = { rounding = sem_folga and 0 or 8 },
+    })
+end)
+
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
@@ -93,5 +103,7 @@ hl.bind("XF86AudioMicMute", run("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 hl.bind("XF86AudioPlay", run("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", run("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", run("playerctl previous"), { locked = true })
+hl.bind("XF86KbdBrightnessUp", run("$HOME/.config/tiling/luz-teclado.sh mais"), { locked = true })
+hl.bind("XF86KbdBrightnessDown", run("$HOME/.config/tiling/luz-teclado.sh menos"), { locked = true })
 hl.bind("XF86MonBrightnessUp", run("brightnessctl set 5%+"), sempre)
 hl.bind("XF86MonBrightnessDown", run("brightnessctl set 5%-"), sempre)

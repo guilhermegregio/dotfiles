@@ -191,6 +191,8 @@ binds {
     XF86AudioPlay         allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn-sh "$HOME/.config/tiling/luz-teclado.sh mais"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn-sh "$HOME/.config/tiling/luz-teclado.sh menos"; }
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
 }

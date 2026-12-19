@@ -1,14 +1,118 @@
 {
   "layer": "top",
-  "height": 32,
-  "modules-right": ["cpu", "memory", "pulseaudio", "network", "battery", "tray", "clock", "custom/energia"],
-  "cpu": { "format": "\uf2db {usage}%", "interval": 5 },
-  "memory": { "format": "\uefc5 {used:0.1f}G", "interval": 5 },
-  "pulseaudio": { "format": "\uf028 {volume}%", "format-muted": "\uf026 mudo", "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" },
-  "network": { "format-wifi": "\uf1eb {essid}", "format-ethernet": "\uf6ff cabo", "format-disconnected": "sem rede" },
-  "battery": { "format": "\uf240 {capacity}%", "format-charging": "\uf0e7 {capacity}%", "states": { "critical": 15 } },
-  "clock": { "locale": "pt_BR.UTF-8", "format": "{:L%a %d/%m  %H:%M}", "tooltip-format": "{calendar}" },
-  "tray": { "spacing": 8 },
-  "custom/energia": { "format": "\uf011", "tooltip-format": "Energia", "on-click": "$HOME/.config/tiling/energia.sh" },
-  "wlr/taskbar": { "format": "{icon}", "icon-size": 18, "tooltip-format": "{title}", "on-click": "activate", "on-click-middle": "close" }
+  "height": 34,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 0,
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "group/sistema",
+    "group/controles",
+    "tray",
+    "custom/energia"
+  ],
+  "group/sistema": {
+    "orientation": "inherit",
+    "modules": [
+      "cpu",
+      "memory"
+    ]
+  },
+  "group/controles": {
+    "orientation": "inherit",
+    "modules": [
+      "bluetooth",
+      "network",
+      "pulseaudio",
+      "custom/luz",
+      "battery"
+    ]
+  },
+  "custom/menu": {
+    "format": "\uf313",
+    "tooltip-format": "Abrir programas",
+    "on-click": "fuzzel"
+  },
+  "cpu": {
+    "format": "\uf2db  {usage}%",
+    "interval": 5,
+    "on-click": "$HOME/.config/tiling/tui.sh btop"
+  },
+  "memory": {
+    "format": "\uefc5  {used:0.1f}G",
+    "interval": 5,
+    "on-click": "$HOME/.config/tiling/tui.sh btop"
+  },
+  "bluetooth": {
+    "format": "\uf293",
+    "format-disabled": "\uf293",
+    "format-off": "\uf293",
+    "format-connected": "\uf293  {num_connections}",
+    "tooltip-format": "Bluetooth: nada conectado",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+    "on-click": "$HOME/.config/tiling/bluetooth.sh"
+  },
+  "network": {
+    "format-wifi": "\uf1eb",
+    "format-ethernet": "\uf6ff",
+    "format-disconnected": "\uf127",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%",
+    "on-click": "$HOME/.config/tiling/tui.sh nmtui"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "\uf026  mudo",
+    "format-icons": {
+      "headphone": "\uf025",
+      "default": [
+        "\uf026",
+        "\uf027",
+        "\uf028"
+      ]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "custom/luz": {
+    "exec": "$HOME/.config/tiling/luz-teclado.sh",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "format": "\uf11c  {text}",
+    "on-click": "$HOME/.config/tiling/luz-teclado.sh ciclo",
+    "on-scroll-up": "$HOME/.config/tiling/luz-teclado.sh mais",
+    "on-scroll-down": "$HOME/.config/tiling/luz-teclado.sh menos"
+  },
+  "battery": {
+    "format": "{icon}  {capacity}%",
+    "format-charging": "\uf0e7  {capacity}%",
+    "format-plugged": "\uf1e6  {capacity}%",
+    "format-icons": [
+      "\uf244",
+      "\uf243",
+      "\uf242",
+      "\uf241",
+      "\uf240"
+    ],
+    "states": {
+      "critical": 15
+    }
+  },
+  "clock": {
+    "locale": "pt_BR.UTF-8",
+    "format": "{:L%a, %d %b   %H:%M}",
+    "tooltip-format": "{calendar}"
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "custom/energia": {
+    "format": "\uf011",
+    "tooltip-format": "Energia",
+    "on-click": "$HOME/.config/tiling/energia.sh"
+  }
 }
