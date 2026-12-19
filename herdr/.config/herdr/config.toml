@@ -15,7 +15,7 @@ delivery = "system"
 switch_ascii_input_source_in_prefix = false
 
 [keys]
-focus_agent = "prefix+alt+1..9"
+focus_agent = "prefix+shift+1..9"
 last_pane = "prefix+/"
 prefix = "ctrl+a"
 split_vertical = "prefix+|"
