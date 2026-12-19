@@ -93,7 +93,11 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind("Print", run("$HOME/.config/tiling/captura.sh"))
 hl.bind(S .. "4", run("$HOME/.config/tiling/captura.sh")) -- tecla de captura do Keychron
-hl.bind("SHIFT + Print", run("grim - | wl-copy"))
+hl.bind("SHIFT + Print", run("$HOME/.config/tiling/captura.sh tela"))
+-- Como no Mac: 3 tela, 4 área, 5 gravar.
+hl.bind(S .. "3", run("$HOME/.config/tiling/captura.sh tela"))
+hl.bind(S .. "5", run("$HOME/.config/tiling/gravar.sh"))
+hl.bind(M .. "P", run("$HOME/.config/tiling/teclas.sh")) -- mostra as teclas apertadas
 
 local sempre = { locked = true, repeating = true }
 hl.bind("XF86AudioRaiseVolume", run("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), sempre)

@@ -180,7 +180,11 @@ binds {
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+O { toggle-overview; }
 
-    Mod+Shift+4 { screenshot; } // tecla de captura do Keychron
+    // Como no Mac: 3 tela, 4 área (tecla de captura do Keychron), 5 gravar.
+    Mod+Shift+3 { screenshot-screen; }
+    Mod+Shift+4 { screenshot; }
+    Mod+Shift+5 { spawn-sh "$HOME/.config/tiling/gravar.sh"; }
+    Mod+P       { spawn-sh "$HOME/.config/tiling/teclas.sh"; }
     Print       { screenshot; }
     Shift+Print { screenshot-screen; }
 

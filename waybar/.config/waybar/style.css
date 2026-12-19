@@ -48,3 +48,4 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #tray { padding: 0 10px; }
 #custom-energia { color: @red; padding: 0 14px 0 11px; margin-right: 0; }
 #custom-energia:hover { color: @base; background: @red; }
+#custom-gravando { color: @base; background: @red; border-radius: 12px; padding: 0 14px 0 12px; margin: 0 3px; font-weight: bold; }

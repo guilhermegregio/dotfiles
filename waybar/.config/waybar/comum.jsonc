@@ -6,7 +6,8 @@
   "margin-right": 10,
   "spacing": 0,
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/gravando"
   ],
   "modules-right": [
     "group/sistema",
@@ -114,5 +115,13 @@
     "format": "\uf011",
     "tooltip-format": "Energia",
     "on-click": "$HOME/.config/tiling/energia.sh"
+  },
+  "custom/gravando": {
+    "exec": "$HOME/.config/tiling/gravar.sh estado",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 9,
+    "format": "\uf111  {text}",
+    "on-click": "$HOME/.config/tiling/gravar.sh"
   }
 }
