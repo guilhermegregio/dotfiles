@@ -10,3 +10,5 @@ default-timeout=6000
 [urgency=critical]
 border-color=#f38ba8
 default-timeout=0
+[app-name=Herdr]
+on-button-left=exec $HOME/.config/tiling/aviso.sh "$id"

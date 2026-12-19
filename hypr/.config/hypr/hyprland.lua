@@ -69,7 +69,7 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "rapida"
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Lugar fixo: 1 terminal, 2 editor, 3 navegadores, 4 notas.
-hl.window_rule({ name = "ghostty", match = { class = "com.mitchellh.ghostty" }, workspace = "1" })
+hl.window_rule({ name = "ghostty", match = { class = "com.mitchellh.ghostty" }, workspace = "1", focus_on_activate = true })
 hl.window_rule({ name = "zed", match = { class = "dev.zed.Zed" }, workspace = "2" })
 hl.window_rule({ name = "navegadores", match = { class = "(zen.*|brave-browser|chromium-browser)" }, workspace = "3" })
 hl.window_rule({ name = "obsidian", match = { class = "(obsidian|md.obsidian.Obsidian)" }, workspace = "4" })
