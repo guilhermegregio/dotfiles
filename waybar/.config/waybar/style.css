@@ -4,7 +4,8 @@ window#waybar { background: rgba(30, 30, 46, 0.92); color: #cdd6f4; }
 #workspaces button { padding: 0 9px; color: #6c7086; border-radius: 0; box-shadow: none; }
 #workspaces button.active, #workspaces button.focused { color: #1e1e2e; background: #cba6f7; }
 /* niri: os nomeados existem mesmo vazios; some com eles até terem janela */
-#workspaces button.empty:not(.active):not(.focused) { font-size: 0; padding: 0; min-width: 0; border: none; }
+#workspaces button.empty:not(.active):not(.focused),
+#workspaces button.empty:not(.active):not(.focused) label { font-size: 0; padding: 0; min-width: 0; border: none; }
 #workspaces button.urgent { color: #f38ba8; }
 #submap { padding: 0 10px; color: #1e1e2e; background: #f9e2af; }
 #window { color: #a6adc8; }

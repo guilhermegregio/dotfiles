@@ -7,6 +7,6 @@
   "pulseaudio": { "format": "\uf028 {volume}%", "format-muted": "\uf026 mudo", "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" },
   "network": { "format-wifi": "\uf1eb {essid}", "format-ethernet": "\uf6ff cabo", "format-disconnected": "sem rede" },
   "battery": { "format": "\uf240 {capacity}%", "format-charging": "\uf0e7 {capacity}%", "states": { "critical": 15 } },
-  "clock": { "locale": "pt_BR.UTF-8", "format": "{:%a %d/%m  %H:%M}", "tooltip-format": "{calendar}" },
+  "clock": { "locale": "pt_BR.UTF-8", "format": "{:L%a %d/%m  %H:%M}", "tooltip-format": "{calendar}" },
   "tray": { "spacing": 8 }
 }
