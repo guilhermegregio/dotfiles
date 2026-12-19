@@ -1,4 +1,4 @@
--- Atalhos do AeroSpace, com Super no lugar do Alt: Alt+1..9 é do herdr.
+-- Workspaces com Alt, como no Mac; o resto com Super.
 local M = "SUPER + "
 local S = "SUPER + SHIFT + "
 local run = hl.dsp.exec_cmd
@@ -18,8 +18,8 @@ for tecla, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
 end
 
 for i = 1, 10 do
-    hl.bind(M .. (i % 10), hl.dsp.focus({ workspace = i }))
-    hl.bind(S .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
+    hl.bind("ALT + " .. (i % 10), hl.dsp.focus({ workspace = i }))
+    hl.bind("ALT + CTRL + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
 end
 hl.bind(M .. "Tab", hl.dsp.focus({ workspace = "previous" }))
 
@@ -82,6 +82,7 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind("Print", run("$HOME/.config/tiling/captura.sh"))
+hl.bind(S .. "4", run("$HOME/.config/tiling/captura.sh")) -- tecla de captura do Keychron
 hl.bind("SHIFT + Print", run("grim - | wl-copy"))
 
 local sempre = { locked = true, repeating = true }
