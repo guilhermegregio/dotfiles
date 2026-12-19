@@ -17,7 +17,9 @@ n=$(cut -f2 <<<"$lista" | fuzzel --dmenu --index --prompt 'Bluetooth: ' --width 
 linha=$(sed -n "$((n + 1))p" <<<"$lista"); mac=${linha%%$'\t'*}; nome=${linha#*$'\t'}; nome=${nome:2}
 case "$mac" in
   novo) exec "$HOME/.config/tiling/tui.sh" bluetui ;;
-  desligar) bluetoothctl power off ;;
+  desligar) # teclado e mouse podem ser Bluetooth: confirma, com "Não" na frente
+    r=$(printf 'Não\nSim, desligar\n' | fuzzel --dmenu --prompt 'Teclado e mouse também caem: ' --lines 2 --width 46)
+    [ "$r" = 'Sim, desligar' ] && bluetoothctl power off ;;
   *)
     if [[ $conectados == *"$mac"* ]]; then acao=disconnect feito=Desconectado; else acao=connect feito=Conectado; fi
     if timeout 20 bluetoothctl "$acao" "$mac" >/dev/null; then notify-send "$feito" "$nome"
