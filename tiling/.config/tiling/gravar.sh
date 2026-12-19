@@ -15,9 +15,9 @@ case "$modo" in
   Área)
     area=$(slurp) || exit 0; alvo=(-g "$area")
     # Leva o quadrinho dos atalhos, se aberto, para dentro da área gravada.
-    if [ -z "${NIRI_SOCKET:-}" ] && pgrep -f showmethekey-gtk >/dev/null; then
+    if [ -z "${NIRI_SOCKET:-}" ] && pgrep -f mostra-teclas >/dev/null; then
       IFS=', x' read -r ax ay aw ah <<<"$area"
-      hyprctl dispatch "hl.dsp.window.move({ x = $((ax + (aw - 600) / 2)), y = $((ay + ah - 120)), relative = false, window = 'class:one.alynx.showmethekey' })" >/dev/null
+      hyprctl dispatch "hl.dsp.window.move({ x = $((ax + (aw - 440) / 2)), y = $((ay + ah - 85)), relative = false, window = 'class:com.gregio.teclas' })" >/dev/null
     fi ;;
   *microfone) alvo+=(--audio) ;;
   *computador)

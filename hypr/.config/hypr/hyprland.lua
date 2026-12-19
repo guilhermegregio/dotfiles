@@ -79,6 +79,6 @@ hl.window_rule({ name = "obsidian", match = { class = "(obsidian|md.obsidian.Obs
 hl.window_rule({ name = "tui", match = { class = "com.gregio.tui" }, float = true, center = true, size = "(monitor_w*0.8) (monitor_h*0.8)" })
 
 -- Quadrinho dos atalhos (Super+P): pequeno, sempre visível, sem roubar o foco.
-hl.window_rule({ name = "atalhos", match = { class = "one.alynx.showmethekey" }, float = true, pin = true, no_initial_focus = true, size = "600 100", move = "((monitor_w-600)/2) (monitor_h-150)" })
+hl.window_rule({ name = "atalhos", match = { class = "com.gregio.teclas" }, float = true, pin = true, no_initial_focus = true, border_size = 0, size = "440 70", move = "((monitor_w-440)/2) (monitor_h-110)" })
 
 require("binds")

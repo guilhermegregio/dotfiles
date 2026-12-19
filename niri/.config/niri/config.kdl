@@ -117,11 +117,11 @@ window-rule {
 
 // Quadrinho dos atalhos (Mod+P).
 window-rule {
-    match app-id="^one.alynx.showmethekey$"
+    match app-id="^com.gregio.teclas$"
     open-floating true
     open-focused false
-    default-column-width { fixed 600; }
-    default-window-height { fixed 100; }
+    default-column-width { fixed 440; }
+    default-window-height { fixed 70; }
     default-floating-position x=0 y=40 relative-to="bottom"
 }
 
