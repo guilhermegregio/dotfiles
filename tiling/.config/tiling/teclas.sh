@@ -8,4 +8,5 @@ p first-time false; p hide-visible true; p show-mouse false; p mode "'composed'"
 p timeout 1500.0; p alignment "'center'"; p width 600.0; p height 70.0
 p key-color "'rgb(203,166,247)'"; p layout "'us'"; p variant "'intl'"
 p clickable true; p clickable-modifier "'none'"; p paused-modifier "'none'"
-exec showmethekey-gtk --no-app-win
+# O pkexec recusa, sem avisar, um SHELL fora de /etc/shells (o zsh não está lá).
+SHELL=/bin/sh exec showmethekey-gtk --no-app-win
