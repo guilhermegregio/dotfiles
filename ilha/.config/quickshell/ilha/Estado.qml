@@ -157,7 +157,7 @@ Singleton {
     property bool lendoTeclas: false
     Process {
         running: true
-        command: ["bash", "-c", "a=x; while sleep 2; do g=$(pidof wl-screenrec >/dev/null && echo 1 || echo 0); t=$(pgrep -u root -f 'bin/showmethekey-[c]li' >/dev/null && echo 1 || echo 0); [ \"$g$t\" = \"$a\" ] || echo \"$g$t\"; a=$g$t; done"]
+        command: ["bash", "-c", "a=x; while sleep 2 && kill -0 $PPID 2>/dev/null; do g=$(pidof wl-screenrec >/dev/null && echo 1 || echo 0); t=$(pgrep -u root -f 'bin/showmethekey-[c]li' >/dev/null && echo 1 || echo 0); [ \"$g$t\" = \"$a\" ] || echo \"$g$t\"; a=$g$t; done"]
         stdout: SplitParser { onRead: l => { raiz.gravando = l[0] === "1"; raiz.lendoTeclas = l[1] === "1" } }
     }
 }
