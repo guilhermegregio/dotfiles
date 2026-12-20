@@ -6,9 +6,9 @@ Singleton {
         const e = DesktopEntries.heuristicLookup(id)
         return Quickshell.iconPath(e ? e.icon : id.toLowerCase(), "application-x-executable")
     }
+    function limpa(s: string): string { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") }
     // Pontua a busca: começo do nome > começo de palavra > trecho > letras em ordem.
     function pontos(alvo: string, busca: string): real {
-        const limpa = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         const a = limpa(alvo), b = limpa(busca)
         if (b === "") return 1
         const i = a.indexOf(b)

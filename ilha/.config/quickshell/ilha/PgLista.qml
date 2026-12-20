@@ -10,6 +10,15 @@ FocusScope {
     property string fonte: "apps"
     property var binds: []
     property var copias: []
+    // Outros nomes para os atalhos: [trecho da descrição, palavras que também acham].
+    readonly property var sinonimos: [
+        ["papel de parede", "wallpaper fundo imagem background"], ["tema", "theme cores aparencia"], ["copias", "clipboard area de transferencia copiar colar"],
+        ["avisos", "notificacoes notification"], ["print", "screenshot captura foto"], ["gravar", "gravacao video record"], ["energia", "power reiniciar reboot shutdown logout"],
+        ["bloquear", "lock senha"], ["terminal", "ghostty console"], ["janelas abertas", "windows apps"], ["painel", "wifi bluetooth volume configuracoes control center ram cpu"],
+        ["programas", "launcher apps aplicativos menu"], ["espacos", "gap gaps"], ["flutuante", "float floating"], ["tela cheia", "fullscreen maximizar"],
+        ["teclas", "keys showkeys"], ["grupo", "tabs abas"], ["redimensionar", "resize tamanho"], ["ilha", "barra bar"], ["foco", "focus"], ["workspace", "area de trabalho"]
+    ]
+    function outros(d) { const l = Apps.limpa(d); return sinonimos.filter(s => l.includes(s[0])).map(s => s[1]).join(" ") }
     readonly property bool apaga: fonte === "avisos" || fonte === "copias"
     function remove(i) {
         if (!i) return
@@ -34,7 +43,7 @@ FocusScope {
         return DesktopEntries.applications.values.filter(e => !e.noDisplay).map(e => ({ nome: e.name, sub: e.comment || e.genericName, extra: e.keywords.join(" "), icone: Quickshell.iconPath(e.icon, "application-x-executable"),
             faz: () => e.runInTerminal ? Estado.roda([Quickshell.env("HOME") + "/.config/tiling/tui.sh", ...e.command]) : e.execute() }))
     }
-    readonly property var achados: itens.map((i, k) => ({ i, k, n: Math.max(Apps.pontos(i.nome, campo.text), Apps.pontos(i.tecla ?? "", campo.text) * 0.95, Apps.pontos(i.sub ?? "", campo.text) * 0.4, (i.extra && campo.text.length > 1 && i.extra.toLowerCase().includes(campo.text.toLowerCase())) ? 30 : 0) }))
+    readonly property var achados: itens.map((i, k) => ({ i, k, n: Math.max(Apps.pontos(i.nome, campo.text), Apps.pontos(i.tecla ?? "", campo.text) * 0.95, Apps.pontos(i.sub ?? "", campo.text) * 0.4, (i.extra && campo.text.length > 1 && Apps.limpa(i.extra).includes(Apps.limpa(campo.text))) ? 30 : 0) }))
         .filter(x => x.n > 0).sort((a, b) => b.n - a.n || (fonte === "apps" ? a.i.nome.localeCompare(b.i.nome) : a.k - b.k)).map(x => x.i)
     implicitWidth: 540; implicitHeight: 64 + Math.max(1, Math.min(6, achados.length)) * 50 + 8
     function executa() {
@@ -49,7 +58,7 @@ FocusScope {
                 p.binds = JSON.parse(text).filter(b => b.description).map(b => {
                     const k = b.key || "code:" + b.keycode
                     const t = [[64, "Super"], [4, "Ctrl"], [8, "Alt"], [1, "Shift"]].filter(m => b.modmask & m[0]).map(m => m[1]).concat(nomes[k] ?? k).join("+")
-                    return { nome: b.description, tecla: t, faz: () => Estado.roda(["bash", "-c", "sleep 0.25; hyprctl eval \"$1\"", "_", `executa_atalho(${JSON.stringify(b.description)})`]) }
+                    return { nome: b.description, tecla: t, extra: p.outros(b.description), faz: () => Estado.roda(["bash", "-c", "sleep 0.25; hyprctl eval \"$1\"", "_", `executa_atalho(${JSON.stringify(b.description)})`]) }
                 })
             }
         }
