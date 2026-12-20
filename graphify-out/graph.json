@@ -4,6 +4,51 @@
   "graph": {},
   "nodes": [
     {
+      "label": "projetos.sh",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_projetos",
+      "community": 15,
+      "community_name": "projetos.sh",
+      "norm_label": "projetos.sh"
+    },
+    {
+      "label": "projetos.sh script",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_projetos_sh__entry",
+      "community": 15,
+      "community_name": "projetos.sh",
+      "norm_label": "projetos.sh script"
+    },
+    {
+      "label": "lista()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L11",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_projetos_lista",
+      "community": 15,
+      "community_name": "projetos.sh",
+      "norm_label": "lista()"
+    },
+    {
       "label": "guia.sh",
       "file_type": "code",
       "source_file": "tiling/.config/tiling/guia.sh",
@@ -13,10 +58,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_guia",
       "community": 13,
       "community_name": "guia.sh",
-      "norm_label": "guia.sh"
+      "norm_label": "guia.sh",
+      "id": "tiling_config_tiling_guia"
     },
     {
       "label": "guia.sh script",
@@ -28,10 +73,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_guia_sh__entry",
       "community": 13,
       "community_name": "guia.sh",
-      "norm_label": "guia.sh script"
+      "norm_label": "guia.sh script",
+      "id": "tiling_config_tiling_guia_sh__entry"
     },
     {
       "label": "LESS",
@@ -43,10 +88,10 @@
         "kind": "code"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_guia_less",
       "community": 13,
       "community_name": "guia.sh",
-      "norm_label": "less"
+      "norm_label": "less",
+      "id": "tiling_config_tiling_guia_less"
     },
     {
       "label": "PAGER",
@@ -58,10 +103,10 @@
         "kind": "code"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_guia_pager",
       "community": 13,
       "community_name": "guia.sh",
-      "norm_label": "pager"
+      "norm_label": "pager",
+      "id": "tiling_config_tiling_guia_pager"
     },
     {
       "label": "binds.lua",
@@ -313,12 +358,35 @@
     {
       "relation": "defines",
       "confidence": "EXTRACTED",
-      "source_file": "tiling/.config/tiling/guia.sh",
-      "source_location": "L4",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "tiling_config_tiling_guia",
-      "target": "tiling_config_tiling_guia_less",
+      "source": "tiling_config_tiling_projetos",
+      "target": "tiling_config_tiling_projetos_lista",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_projetos",
+      "target": "tiling_config_tiling_projetos_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/projetos.sh",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_projetos_sh__entry",
+      "target": "tiling_config_tiling_projetos_lista",
       "confidence_score": 1.0
     },
     {
@@ -328,9 +396,20 @@
       "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_guia",
-      "target": "tiling_config_tiling_guia_pager",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_guia_less"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/guia.sh",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "confidence_score": 1.0,
+      "source": "tiling_config_tiling_guia",
+      "target": "tiling_config_tiling_guia_pager"
     },
     {
       "relation": "contains",
@@ -339,9 +418,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_guia",
-      "target": "tiling_config_tiling_guia_sh__entry",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_guia_sh__entry"
     },
     {
       "relation": "contains",
@@ -422,5 +501,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "38bd74e15b3ba148f69727940dca55fb8818dce7"
+  "built_at_commit": "94efdb840e2de8014855d4db0fc4f18deb8ab28d"
 }
