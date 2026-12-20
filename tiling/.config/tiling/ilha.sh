@@ -20,7 +20,7 @@ case "${1:-}" in
     case "$2" in
       apps) exec fuzzel ;; atalhos) exec "$T/atalhos.py" ;; janelas) exec "$T/janelas.sh" ;;
       copias) exec "$T/clipboard.sh" ;; energia) exec "$T/energia.sh" ;; avisos) exec makoctl restore ;;
-      projetos) exec "$T/projetos.sh" ;; processos) exec "$T/tui.sh" btop ;; videos) exec "$T/tui.sh" fd-videos "$HOME/Vídeos" ;;
+      projetos) exec "$T/projetos.sh" ;; agentes) exec "$T/agentes.sh" ;; processos) exec "$T/tui.sh" btop ;; videos) exec "$T/tui.sh" fd-videos "$HOME/Vídeos" ;;
       *) exec notify-send 'A ilha está desligada' 'Super+Shift+I religa.' ;;
     esac ;;
   brilho) fala brilho; exit 0 ;;

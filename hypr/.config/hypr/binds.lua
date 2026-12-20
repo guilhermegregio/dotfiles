@@ -22,7 +22,7 @@ end
 
 atalho(M .. "Return", "Abrir o terminal", run("ghostty"))
 atalho(M .. "D", "Abrir programas", ilha("apps"))
-atalho(S .. "Return", "Abrir um projeto no terminal", ilha("projetos"))
+atalho(S .. "Return", "Abrir um projeto: terminal, herdr, Zed ou nvim", ilha("projetos"))
 atalho(M .. "Q", "Fechar a janela", hl.dsp.window.close())
 atalho(M .. "Escape", "Bloquear a tela", run("$HOME/.config/hypr/bloqueia.sh"))
 atalho(S .. "E", "Menu de energia: sair, suspender, desligar", ilha("energia"))
@@ -30,6 +30,13 @@ hl.bind(M .. "O", ilha("atalhos")) -- busca nos atalhos
 atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os apps abertos
 atalho(M .. "V", "Histórico de cópias", ilha("copias"))
 atalho(M .. "N", "Últimos avisos", ilha("avisos"))
+atalho(M .. "I", "Agentes do herdr", ilha("agentes"))
+atalho(M .. "U", "Ir ao agente que espera por mim", run("$HOME/.config/tiling/agentes.sh proximo"))
+-- O mesmo terminal, que vai e volta por cima de tudo, com o que estiver rodando nele.
+atalho(M .. "S", "Terminal que vai e volta", function()
+    if #hl.get_windows({ class = "com.gregio.flutua" }) > 0 then hl.dispatch(hl.dsp.workspace.toggle_special("terminal"))
+    else hl.dispatch(run("ghostty --gtk-single-instance=false --class=com.gregio.flutua --confirm-close-surface=false --working-directory=$HOME/code")) end
+end)
 atalho(M .. "X", "Encerrar programas e liberar portas", ilha("processos"))
 atalho(M .. "M", "Vídeos: buscar e assistir", ilha("videos"))
 -- Janela rápida do Zen para validar algo. Com o Zen fechado, abre normalmente no 3:
@@ -43,6 +50,8 @@ local function navegador_rapido(opcao)
         hl.dispatch(run("zen-beta " .. opcao))
     end
 end
+-- Global: a ilha chama por `hyprctl eval` (busca na web, portas).
+function abre_site(url) navegador_rapido("--new-window '" .. url:gsub("'", "%%27") .. "'")() end
 atalho(M .. "B", "Navegador: janela rápida", navegador_rapido("--blank-window"))
 atalho(S .. "B", "Navegador: janela anônima", navegador_rapido("--private-window"))
 atalho(M .. "C", "Painel: Wi-Fi, som, brilho, bandeja", ilha("controle"))

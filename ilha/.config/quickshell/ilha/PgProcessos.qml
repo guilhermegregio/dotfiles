@@ -33,6 +33,12 @@ FocusScope {
         else Estado.roda([script, "mata", String(i.id), String(i.inicio)].concat(forca ? ["-9"] : []))
         confere.tentativas = 0; confere.restart()
     }
+    // A porta digitada, se for dele; senão, a menor.
+    function abrePorta() {
+        const i = achados[lista.currentIndex]; if (!i || !i.portas.length) return
+        const b = parseInt(campo.text.replace(/^:/, "")), porta = i.portas.includes(b) ? b : i.portas[0]
+        Estado.fechar(); Estado.abreSite("http://localhost:" + porta)
+    }
     Process {
         id: leitor; running: true; command: [p.script, "lista"]
         stdout: StdioCollector {
@@ -61,7 +67,7 @@ FocusScope {
         Keys.onDownPressed: { p.certo = ""; lista.incrementCurrentIndex() } Keys.onUpPressed: { p.certo = ""; lista.decrementCurrentIndex() }
         Keys.onReturnPressed: p.executa(); Keys.onEnterPressed: p.executa()
         Keys.onEscapePressed: if (p.certo !== "") p.certo = ""; else Estado.fechar()
-        Keys.onPressed: e => { if ((e.modifiers & Qt.ControlModifier) && e.key === Qt.Key_R) { p.le(); e.accepted = true } }
+        Keys.onPressed: e => { if (!(e.modifiers & Qt.ControlModifier)) return; if (e.key === Qt.Key_R) { p.le(); e.accepted = true } else if (e.key === Qt.Key_O) { e.accepted = true; p.abrePorta() } }
         Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: p.soPortas ? "Buscar porta ou programa…" : "Encerrar programa, ou digite a porta…" }
     }
     Rectangle {
@@ -105,5 +111,5 @@ FocusScope {
             }
         }
     }
-    Texto { x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco; text: "Enter encerra, com confirmação   ·   Tab só portas   ·   Ctrl+R atualiza" }
+    Texto { x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco; text: "Enter encerra, com confirmação   ·   Tab só portas   ·   Ctrl+O abre a porta no navegador   ·   Ctrl+R atualiza" }
 }

@@ -122,6 +122,8 @@ binds {
     Mod+B hotkey-overlay-title="Navegador: janela rápida" { spawn "zen-beta" "--blank-window"; }
     Mod+Shift+B hotkey-overlay-title="Navegador: janela anônima" { spawn "zen-beta" "--private-window"; }
     Mod+Shift+Return hotkey-overlay-title="Abrir um projeto no terminal" { spawn-sh "$HOME/.config/tiling/projetos.sh"; }
+    Mod+I hotkey-overlay-title="Agentes do herdr" { spawn-sh "$HOME/.config/tiling/agentes.sh"; }
+    Mod+U hotkey-overlay-title="Ir ao agente que espera por mim" { spawn-sh "$HOME/.config/tiling/agentes.sh proximo"; }
     Mod+X hotkey-overlay-title="Ver e encerrar programas (btop)" { spawn-sh "$HOME/.config/tiling/tui.sh btop"; }
     Mod+M hotkey-overlay-title="Vídeos: buscar e assistir" { spawn-sh "$HOME/.config/tiling/tui.sh fd-videos $HOME/Vídeos"; }
     Mod+Q hotkey-overlay-title="Fechar a janela" { close-window; }
