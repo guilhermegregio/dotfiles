@@ -15,6 +15,9 @@ input {
     mouse {
         natural-scroll
     }
+    trackball { // o MX Ergo entra aqui, não em `mouse`
+        natural-scroll
+    }
     focus-follows-mouse max-scroll-amount="0%"
 }
 
