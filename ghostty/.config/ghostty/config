@@ -12,3 +12,6 @@ notify-on-command-finish-after = 10s
 theme = Catppuccin Mocha
 window-decoration = none
 window-theme = dark
+# Tema, blur e transparência da ilha (tiling/tema.sh). Só existe na sessão
+# Hyprland do ASUS; o `?` faz o Ghostty ignorar a falta do arquivo.
+config-file = ?/run/user/1000/ilha/ghostty

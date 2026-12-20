@@ -7,13 +7,13 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 -- Intel desenha; a NVIDIA entra na lista porque a HDMI sai dela.
 hl.env("AQ_DRM_DEVICES", "/dev/dri/intel:/dev/dri/nvidia")
+hl.env("PATH", os.getenv("HOME") .. "/.config/tiling/bin:" .. os.getenv("PATH")) -- fuzzel com o tema
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png")
-    hl.exec_cmd("waybar -c $HOME/.config/waybar/hyprland.jsonc")
-    hl.exec_cmd("mako")
+    hl.exec_cmd("$HOME/.config/tiling/ilha.sh") -- barra e avisos; waybar e mako são a reserva
     hl.exec_cmd("$HOME/.config/tiling/clipboard.sh iniciar")
     hl.exec_cmd("/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1")
     -- Bloqueia só ao suspender; não há bloqueio por inatividade.
@@ -22,9 +22,9 @@ end)
 
 hl.config({
     general = {
-        gaps_in = 5,
-        gaps_out = 10,
-        border_size = 2,
+        gaps_in = 6,
+        gaps_out = 14,
+        border_size = 1,
         col = {
             active_border = { colors = { "rgba(cba6f7ff)", "rgba(89b4faff)" }, angle = 45 },
             inactive_border = "rgba(45475aff)",
@@ -32,9 +32,11 @@ hl.config({
         layout = "dwindle",
     },
     decoration = {
-        rounding = 8,
-        shadow = { enabled = false },
-        blur = { enabled = false }, -- poupa a GPU; opacidade já vem do Ghostty
+        rounding = 18,
+        rounding_power = 4, -- canto mais "quadrado", como no macOS
+        shadow = { enabled = true, range = 28, render_power = 3, color = "rgba(00000088)", offset = "0 8" },
+        -- Só borra quem pede: o Ghostty pede pelo tema da ilha (tiling/tema.sh).
+        blur = { enabled = true, size = 8, passes = 3, noise = 0.015, vibrancy = 0.2, brightness = 0.85 },
     },
     animations = { enabled = true },
     dwindle = { preserve_split = true },
