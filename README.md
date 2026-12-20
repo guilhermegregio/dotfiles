@@ -1,5 +1,10 @@
 # dotfiles
 
+![Demonstração do ambiente no NixOS com Hyprland](docs/showcase.webp)
+
+Hyprland no NixOS, com a barra própria em
+[Quickshell](ilha/.config/quickshell/ilha).
+
 Configs de `~/.config` gerenciadas com [GNU stow](https://www.gnu.org/software/stow/) —
 editáveis sem rebuild, nas três máquinas (NixOS e macOS).
 
