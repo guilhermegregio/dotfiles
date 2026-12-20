@@ -3,20 +3,22 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Widgets
-// Busca única: programas, atalhos, janelas, avisos e cópias.
+// Busca única: programas, atalhos, janelas, projetos, avisos e cópias.
 // Nos dois últimos, Delete remove o item e Ctrl+Delete limpa tudo.
 FocusScope {
     id: p
     property string fonte: "apps"
     property var binds: []
     property var copias: []
+    property var projetos: []
+    readonly property string casa: Quickshell.env("HOME")
     // Outros nomes para os atalhos: [trecho da descrição, palavras que também acham].
     readonly property var sinonimos: [
         ["papel de parede", "wallpaper fundo imagem background"], ["tema", "theme cores aparencia"], ["copias", "clipboard area de transferencia copiar colar"],
         ["avisos", "notificacoes notification"], ["print", "screenshot captura foto"], ["gravar", "gravacao video record"], ["energia", "power reiniciar reboot shutdown logout"],
         ["bloquear", "lock senha"], ["terminal", "ghostty console"], ["janelas abertas", "windows apps"], ["painel", "wifi bluetooth volume configuracoes control center ram cpu"],
         ["programas", "launcher apps aplicativos menu"], ["espacos", "gap gaps"], ["flutuante", "float floating"], ["tela cheia", "fullscreen maximizar"],
-        ["navegador", "zen browser aba privada incognito private web internet"], ["teclas", "keys showkeys"], ["grupo", "tabs abas"], ["redimensionar", "resize tamanho"], ["ilha", "barra bar"], ["foco", "focus"], ["workspace", "area de trabalho"]
+        ["encerrar", "matar kill processo porta port task manager travado"], ["projeto", "pasta code repo repositorio ghostty branch worktree"], ["video", "filme mp4 fd-videos gravacoes assistir"], ["navegador", "zen browser aba privada incognito private web internet"], ["teclas", "keys showkeys"], ["grupo", "tabs abas"], ["redimensionar", "resize tamanho"], ["ilha", "barra bar"], ["foco", "focus"], ["workspace", "area de trabalho"]
     ]
     function outros(d) { const l = Apps.limpa(d); return sinonimos.filter(s => l.includes(s[0])).map(s => s[1]).join(" ") }
     readonly property bool apaga: fonte === "avisos" || fonte === "copias"
@@ -36,6 +38,10 @@ FocusScope {
         if (fonte === "janelas") return Hyprland.toplevels.values.map(j => ({ nome: j.title, sub: "Workspace " + (j.workspace ? j.workspace.id : "?"), icone: Apps.icone(j.wayland ? j.wayland.appId : ""), faz: () => j.wayland ? j.wayland.activate() : null }))
         if (fonte === "atalhos") return binds
         if (fonte === "avisos") return Estado.historico.map(a => ({ nome: a.titulo, sub: a.corpo.replace(/\s+/g, " "), tecla: Estado.quando(a.hora), aviso: a, faz: () => Estado.abreAviso(a) }))
+        if (fonte === "projetos") return projetos.map(l => {
+            const c = l.split("\t"), nome = c[0].split("/").pop(), abre = casa + "/.config/tiling/projetos.sh" // já resolvido: roda depois de a lista sumir
+            return { nome, sub: c[0].replace(casa, "~"), tecla: c[1], icone: Quickshell.iconPath("folder"), faz: () => Estado.roda([abre, "abre", c[0]]) }
+        })
         if (fonte === "copias") return copias.map(c => {
             const t = c.slice(c.indexOf("\t") + 1), img = t.match(/^\[\[ binary data (.+) \]\]$/)
             return { nome: img ? "Imagem" : t.trim(), sub: img ? img[1] : "", linha: c, faz: () => Estado.roda(["bash", "-c", "cliphist decode <<<\"$1\" | wl-copy", "_", c]) }
@@ -67,6 +73,10 @@ FocusScope {
         running: p.fonte === "copias"; command: ["cliphist", "list"]
         stdout: StdioCollector { onStreamFinished: p.copias = text.split("\n").filter(l => l).slice(0, 200) }
     }
+    Process {
+        running: p.fonte === "projetos"; command: [p.casa + "/.config/tiling/projetos.sh", "lista"]
+        stdout: StdioCollector { onStreamFinished: p.projetos = text.split("\n").filter(l => l) }
+    }
     Icone { x: 22; y: 21; text: "\uf002"; color: Tema.fraco }
     Texto {
         id: limpar; visible: p.apaga && p.itens.length > 0
@@ -82,7 +92,7 @@ FocusScope {
         Keys.onDeletePressed: e => { if (!p.apaga) { e.accepted = false; return } if (e.modifiers & Qt.ControlModifier) p.limpa(); else { const i = lista.currentIndex; p.remove(p.achados[i]); lista.currentIndex = Math.min(i, p.achados.length - 1) } }
         Keys.onDownPressed: { p.certo = false; lista.incrementCurrentIndex() } Keys.onUpPressed: { p.certo = false; lista.decrementCurrentIndex() }
         Keys.onReturnPressed: p.executa(); Keys.onEnterPressed: p.executa(); Keys.onEscapePressed: Estado.fechar()
-        Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: ({ apps: "Buscar programas…", atalhos: "Buscar atalhos…", janelas: "Buscar janelas…", avisos: "Buscar avisos…", copias: "Buscar no que você copiou…" })[p.fonte] }
+        Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: ({ apps: "Buscar programas…", atalhos: "Buscar atalhos…", janelas: "Buscar janelas…", avisos: "Buscar avisos…", copias: "Buscar no que você copiou…", projetos: "Abrir projeto no terminal…" })[p.fonte] }
     }
     Rectangle { x: 14; y: 56; width: parent.width - 28; height: 1; color: Tema.cartao2 }
     Texto { visible: p.achados.length === 0; x: 52; y: 76; text: campo.text !== "" ? "Nada encontrado" : p.fonte === "avisos" ? "Nenhum aviso" : "Nada por aqui"; color: Tema.fraco }

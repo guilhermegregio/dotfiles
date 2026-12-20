@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=television
+Comment=Television: busca em ~/code
+Exec=/home/gregio/.config/tiling/tv.sh
+Terminal=true
+Icon=utilities-terminal
+Keywords=tv;fuzzy;arquivos;buscar;find;
+Categories=Development;

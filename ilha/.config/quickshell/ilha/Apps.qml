@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 Singleton {
     function icone(id: string): string {
+        if (id.startsWith("com.gregio.")) id = "com.mitchellh.ghostty" // yazi, btop, nvim em janela própria
         const e = DesktopEntries.heuristicLookup(id)
         return Quickshell.iconPath(e ? e.icon : id.toLowerCase(), "application-x-executable")
     }

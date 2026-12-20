@@ -22,6 +22,7 @@ end
 
 atalho(M .. "Return", "Abrir o terminal", run("ghostty"))
 atalho(M .. "D", "Abrir programas", ilha("apps"))
+atalho(S .. "Return", "Abrir um projeto no terminal", ilha("projetos"))
 atalho(M .. "Q", "Fechar a janela", hl.dsp.window.close())
 atalho(M .. "Escape", "Bloquear a tela", run("$HOME/.config/hypr/bloqueia.sh"))
 atalho(S .. "E", "Menu de energia: sair, suspender, desligar", ilha("energia"))
@@ -29,6 +30,8 @@ hl.bind(M .. "O", ilha("atalhos")) -- busca nos atalhos
 atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os apps abertos
 atalho(M .. "V", "Histórico de cópias", ilha("copias"))
 atalho(M .. "N", "Últimos avisos", ilha("avisos"))
+atalho(M .. "X", "Encerrar programas e liberar portas", ilha("processos"))
+atalho(M .. "M", "Vídeos: buscar e assistir", ilha("videos"))
 -- Janela rápida do Zen para validar algo. Com o Zen fechado, abre normalmente no 3:
 -- a primeira janela traz as abas da sessão.
 local function navegador_rapido(opcao)

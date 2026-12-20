@@ -10,7 +10,7 @@ PanelWindow {
     readonly property string modo: ativa ? Estado.visivel : "repouso"
     readonly property var paginas: ({
         repouso: pRepouso, midia: pMidia, areas: pAreas, osd: pOsd, aviso: pAviso, controle: pControle,
-        bluetooth: pBluetooth, apps: pLista, atalhos: pLista, janelas: pLista, avisos: pLista, copias: pLista, temas: pTemas, papeis: pPapeis, energia: pEnergia
+        bluetooth: pBluetooth, apps: pLista, atalhos: pLista, janelas: pLista, avisos: pLista, copias: pLista, projetos: pLista, videos: pVideos, processos: pProcessos, temas: pTemas, papeis: pPapeis, energia: pEnergia
     })
     anchors.top: true
     implicitWidth: 980; implicitHeight: 640
@@ -29,6 +29,8 @@ PanelWindow {
     Component { id: pControle; PgControle {} }
     Component { id: pBluetooth; PgBluetooth {} }
     Component { id: pLista; PgLista { fonte: janela.modo } }
+    Component { id: pVideos; PgVideos {} }
+    Component { id: pProcessos; PgProcessos {} }
     Component { id: pTemas; PgTemas {} }
     Component { id: pPapeis; PgPapeis {} }
     Component { id: pEnergia; PgEnergia {} }

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=gh-dash
+Comment=GitHub: PRs e issues
+Exec=gh-dash
+Terminal=true
+Icon=utilities-terminal
+Keywords=pull request;pr;issues;review;
+Categories=Development;
