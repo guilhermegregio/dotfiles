@@ -172,7 +172,7 @@ binds {
     Alt+Shift+9 hotkey-overlay-title="Enviar a janela para o workspace 9" { move-window-to-workspace "w9" focus=false; }
     Alt+0 hotkey-overlay-title="Ir para o workspace 10" { focus-workspace "w10"; }
     Alt+Shift+0 hotkey-overlay-title="Enviar a janela para o workspace 10" { move-window-to-workspace "w10" focus=false; }
-    Mod+Tab hotkey-overlay-title="Voltar ao workspace anterior" { focus-workspace-previous; }
+    Alt+Tab hotkey-overlay-title="Voltar ao workspace anterior" { focus-workspace-previous; }
 
     Mod+Z hotkey-overlay-title="Tela cheia" { fullscreen-window; }
     Mod+Space hotkey-overlay-title="Janela flutuante ou encaixada" { toggle-window-floating; }

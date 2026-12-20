@@ -69,7 +69,7 @@ for i = 1, 10 do
     atalho("ALT + " .. (i % 10), "Ir para o workspace " .. i, hl.dsp.focus({ workspace = i }))
     atalho("ALT + SHIFT + " .. (i % 10), "Enviar a janela para o workspace " .. i, hl.dsp.window.move({ workspace = i, follow = false }))
 end
-atalho(M .. "Tab", "Voltar ao workspace anterior", hl.dsp.focus({ workspace = "previous" }))
+atalho("ALT + Tab", "Voltar ao workspace anterior", hl.dsp.focus({ workspace = "previous" }))
 
 atalho(M .. "Z", "Tela cheia", hl.dsp.window.fullscreen())
 atalho(M .. "Space", "Janela flutuante ou encaixada", hl.dsp.window.float({ action = "toggle" }))

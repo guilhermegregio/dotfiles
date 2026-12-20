@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
+import Quickshell.Io
 import Quickshell.Networking
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
@@ -13,6 +14,15 @@ Item {
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi)
     readonly property var rede: wifi ? wifi.networks.values.find(r => r.connected) : null
     readonly property string tiling: Quickshell.env("HOME") + "/.config/tiling/"
+    // O endereço da rota padrão: deixa de fora Docker e Tailscale.
+    property string ip: ""
+    property bool copiado: false
+    Process {
+        id: leIp; command: ["ip", "-j", "-4", "route", "show", "default"]
+        stdout: StdioCollector { onStreamFinished: { try { p.ip = JSON.parse(text)[0].prefsrc ?? "" } catch (e) { p.ip = "" } } }
+    }
+    Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: true; onTriggered: leIp.running = true }
+    Timer { id: volta; interval: 1500; onTriggered: p.copiado = false }
     implicitWidth: 500; implicitHeight: col.implicitHeight + 28
     Column {
         id: col; x: 14; y: 14; width: parent.width - 28; spacing: 10
@@ -99,6 +109,16 @@ Item {
                     }
                 }
             }
+        }
+        Rectangle {
+            width: parent.width; height: 32; radius: 16; color: mi.containsMouse && p.ip ? Tema.cartao2 : Tema.cartao
+            MouseArea { id: mi; anchors.fill: parent; enabled: p.ip !== ""; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                onClicked: { Estado.roda(["wl-copy", p.ip]); p.copiado = true; volta.restart() } }
+            Row { x: 13; spacing: 8; anchors.verticalCenter: parent.verticalCenter
+                Icone { text: "\uf0ac"; font.pixelSize: 13; color: Tema.acento; anchors.verticalCenter: parent.verticalCenter }
+                Texto { text: "IP na rede local"; font.pixelSize: 12; color: Tema.fraco; anchors.verticalCenter: parent.verticalCenter }
+                Texto { text: p.ip || "Sem rede"; font.pixelSize: 12; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter } }
+            Texto { visible: p.ip !== ""; text: p.copiado ? "Copiado" : "Copiar"; font.pixelSize: 11; color: Tema.acento; anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter } }
         }
         Rectangle { width: parent.width; height: 1; color: Tema.cartao2 }
         Item {

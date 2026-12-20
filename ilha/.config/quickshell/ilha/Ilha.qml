@@ -13,7 +13,7 @@ PanelWindow {
         bluetooth: pBluetooth, apps: pLista, atalhos: pLista, janelas: pLista, avisos: pLista, copias: pLista, projetos: pLista, agentes: pLista, videos: pVideos, processos: pProcessos, temas: pTemas, papeis: pPapeis, energia: pEnergia
     })
     anchors.top: true
-    implicitWidth: 980; implicitHeight: 640
+    implicitWidth: 980; implicitHeight: 690
     exclusiveZone: 42
     color: "transparent"
     mask: Region { item: corpo }
