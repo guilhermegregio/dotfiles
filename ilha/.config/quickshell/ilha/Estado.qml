@@ -38,6 +38,8 @@ Singleton {
         return m < 1 ? "agora" : m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " h" : Math.floor(m / 1440) + " d"
     }
     function roda(cmd): void { Quickshell.execDetached(cmd) }
+    // Na janela rápida do navegador, por cima do que estou fazendo (binds.lua).
+    function abreSite(url: string): void { roda(["hyprctl", "eval", "abre_site(" + JSON.stringify(url) + ")"]) }
     Timer { id: some; running: false; onTriggered: if (!raiz.mouse) raiz.passageiro = ""; else restart() }
 
     // Nada de aviso passageiro nos primeiros segundos: os serviços ainda estão ligando.
@@ -93,6 +95,14 @@ Singleton {
     }
     Timer { interval: raiz.modo === "controle" ? 1500 : 3000; repeat: true; triggeredOnStart: true; running: true; onTriggered: raiz.leSistema() }
 
+    // PRs esperando a minha revisão. Sem rede ou sem login, fica o último número.
+    property int prs: 0
+    Process {
+        id: lePrs; command: ["timeout", "20", "gh", "api", "search/issues?per_page=1&q=is:open+is:pr+review-requested:@me+archived:false", "--jq", ".total_count"]
+        stdout: StdioCollector { onStreamFinished: { const n = parseInt(text); if (!isNaN(n)) raiz.prs = n } }
+    }
+    Timer { interval: 300000; repeat: true; triggeredOnStart: true; running: true; onTriggered: lePrs.running = true }
+
     // Música: prefere quem está tocando
     readonly property var tocador: {
         const l = Mpris.players.values
@@ -147,7 +157,7 @@ Singleton {
     property bool lendoTeclas: false
     Process {
         running: true
-        command: ["bash", "-c", "a=x; while sleep 2; do g=$(pidof wl-screenrec >/dev/null && echo 1 || echo 0); t=$(pgrep -u root -f 'bin/showmethekey-[c]li' >/dev/null && echo 1 || echo 0); [ \"$g$t\" = \"$a\" ] || echo \"$g$t\"; a=$g$t; done"]
+        command: ["bash", "-c", "a=x; while sleep 2 && kill -0 $PPID 2>/dev/null; do g=$(pidof wl-screenrec >/dev/null && echo 1 || echo 0); t=$(pgrep -u root -f 'bin/showmethekey-[c]li' >/dev/null && echo 1 || echo 0); [ \"$g$t\" = \"$a\" ] || echo \"$g$t\"; a=$g$t; done"]
         stdout: SplitParser { onRead: l => { raiz.gravando = l[0] === "1"; raiz.lendoTeclas = l[1] === "1" } }
     }
 }

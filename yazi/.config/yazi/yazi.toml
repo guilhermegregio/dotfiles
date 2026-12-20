@@ -1,0 +1,7 @@
+# Só o que muda do padrão. Editar abre o nvim numa janela nova, e o yazi continua
+# livre. `%s` são os arquivos selecionados.
+[opener]
+edit = [
+	{ run = "$HOME/.config/tiling/editar.sh %s", desc = "nvim em outra janela", for = "linux", orphan = true },
+	{ run = "${EDITOR:-nvim} %s", desc = "nvim aqui", for = "unix", block = true },
+]

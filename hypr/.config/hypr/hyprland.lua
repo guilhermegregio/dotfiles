@@ -86,6 +86,10 @@ regra_rapida:set_enabled(false)
 -- workspace atual, em vez de irem para o do Ghostty.
 hl.window_rule({ name = "tui", match = { class = "com.gregio.tui" }, float = true, center = true, size = "(monitor_w*0.8) (monitor_h*0.8)" })
 
+-- Terminal que vai e volta (Super+S): desce do topo, por cima de qualquer workspace.
+hl.window_rule({ name = "flutua", match = { class = "com.gregio.flutua" }, workspace = "special:terminal", float = true, size = "(monitor_w*0.8) (monitor_h*0.6)", move = "(monitor_w*0.1) 54" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2, bezier = "rapida", style = "slidefadevert -50%" })
+
 -- Quadrinho dos atalhos (Super+P): pequeno, sempre visível, sem roubar o foco.
 hl.window_rule({ name = "atalhos", match = { class = "com.gregio.teclas" }, float = true, pin = true, no_initial_focus = true, border_size = 0, size = "440 70", move = "((monitor_w-440)/2) (monitor_h-110)" })
 

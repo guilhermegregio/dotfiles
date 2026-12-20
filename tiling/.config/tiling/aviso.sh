@@ -26,13 +26,4 @@ else
   elif [ -n "$alvo" ]; then herdr tab focus "$alvo" >/dev/null; fi
 fi
 
-# Pode haver várias janelas do Ghostty; a do herdr tem o título "<máquina>: <workspace>".
-jq_janela='[.[] | select((.class // .app_id) == "com.mitchellh.ghostty")]
-  | (map(select(.title | startswith($h))) + .) | first | (.address // .id) // empty'
-if [ -n "${NIRI_SOCKET:-}" ]; then
-  janela=$(niri msg -j windows | jq -r --arg h "$(uname -n): " "$jq_janela")
-  [ -n "$janela" ] && niri msg action focus-window --id "$janela"
-else
-  janela=$(hyprctl clients -j | jq -r --arg h "$(uname -n): " "$jq_janela")
-  [ -n "$janela" ] && hyprctl dispatch "hl.dsp.focus({ window = 'address:$janela' })"
-fi
+exec "$HOME/.config/tiling/agentes.sh" janela
