@@ -76,7 +76,8 @@ spawn-at-startup "/run/current-system/sw/libexec/polkit-gnome-authentication-age
 // Bloqueia só ao suspender; não há bloqueio por inatividade.
 spawn-at-startup "sh" "-c" "exec swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh"
 
-// Nomeados para terem lugar fixo; sem nome, o niri cria e some com eles.
+// Nomeados para o Alt+número ter destino fixo; sem nome, o niri cria e some com eles.
+// Os programas abrem sempre no workspace atual, ao lado do que está em uso.
 workspace "term"
 workspace "code"
 workspace "web"
@@ -91,27 +92,6 @@ workspace "w10"
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
-}
-window-rule {
-    match app-id="^com.mitchellh.ghostty$"
-    open-on-workspace "term"
-}
-window-rule {
-    match app-id="^dev.zed.Zed$"
-    open-on-workspace "code"
-}
-window-rule {
-    match app-id="^zen"
-    match app-id="^(brave-browser|chromium-browser)$"
-    open-on-workspace "web"
-}
-window-rule {
-    match app-id="^(obsidian|md.obsidian.Obsidian)$"
-    open-on-workspace "notas"
-}
-window-rule {
-    match app-id="^[iI]nsomnia$"
-    open-on-workspace "w5"
 }
 
 // Programas de terminal abertos pelo launcher.
