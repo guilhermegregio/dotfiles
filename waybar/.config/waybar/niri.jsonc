@@ -1,0 +1,31 @@
+{
+  "include": [
+    "~/.config/waybar/comum.jsonc"
+  ],
+  "modules-left": [
+    "custom/menu",
+    "niri/workspaces",
+    "niri/window"
+  ],
+  "niri/workspaces": {
+    "format": "{index}  {windows}",
+    "format-window-separator": "  ",
+    "window-rewrite-default": "\uf2d0",
+    "window-rewrite": {
+      "app_id<com.mitchellh.ghostty>": "\uf120",
+      "app_id<com.gregio.tui>": "\uf120",
+      "app_id<dev.zed.Zed>": "\uf121",
+      "app_id<zen.*>": "\uf269",
+      "app_id<brave-browser>": "\uf0ac",
+      "app_id<chromium-browser>": "\uf268",
+      "app_id<.*[oO]bsidian.*>": "\uf02d",
+      "app_id<org.gnome.Nautilus>": "\uf07b",
+      "app_id<org.gnome.Calculator>": "\uf1ec",
+      "app_id<org.gnome.Showtime>": "\uf03d",
+      "app_id<com.obsproject.Studio>": "\uf03d"
+    }
+  },
+  "niri/window": {
+    "max-length": 45
+  }
+}

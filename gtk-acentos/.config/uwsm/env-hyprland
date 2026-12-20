@@ -1,0 +1,4 @@
+# Só na sessão Hyprland. O GTK compõe os acentos sozinho: o módulo `wayland`
+# engole as teclas mortas quando não há método de entrada, e o IBus é do GNOME.
+export GTK_IM_MODULE=gtk-im-context-simple
+unset QT_IM_MODULE XMODIFIERS

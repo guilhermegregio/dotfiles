@@ -1,0 +1,6 @@
+[Desktop Entry]
+# Nas sessões tiling o IBus atrapalha os acentos no Ghostty. O GNOME não usa
+# este arquivo: lá quem sobe o IBus é o systemd.
+Type=Application
+Name=IBus
+Hidden=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lazygit
+Comment=Git no terminal
+Exec=lazygit
+Terminal=true
+Icon=git
+Categories=Development;

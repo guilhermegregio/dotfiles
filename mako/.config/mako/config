@@ -1,0 +1,14 @@
+font=JetBrainsMono Nerd Font 11
+background-color=#1e1e2ef2
+text-color=#cdd6f4
+border-color=#cba6f7
+border-size=2
+border-radius=8
+padding=12
+margin=10
+default-timeout=6000
+[urgency=critical]
+border-color=#f38ba8
+default-timeout=0
+[app-name=Herdr]
+on-button-left=exec $HOME/.config/tiling/aviso.sh "$id"

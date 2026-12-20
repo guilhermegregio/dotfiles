@@ -1,0 +1,52 @@
+/* Catppuccin Mocha, em cápsulas */
+@define-color base #1e1e2e; @define-color surface0 #313244; @define-color surface1 #45475a;
+@define-color overlay0 #6c7086; @define-color text #cdd6f4; @define-color subtext #a6adc8;
+@define-color mauve #cba6f7; @define-color blue #89b4fa; @define-color teal #94e2d5;
+@define-color green #a6e3a1; @define-color yellow #f9e2af; @define-color peach #fab387;
+@define-color red #f38ba8; @define-color sky #89dceb;
+
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; min-height: 0; }
+window#waybar { background: transparent; color: @text; }
+tooltip { background: @base; border: 1px solid @mauve; border-radius: 10px; }
+tooltip label { color: @text; }
+
+#custom-menu, #workspaces, #window, #clock, #sistema, #controles, #tray, #custom-energia, #submap {
+  background: alpha(@base, 0.94);
+  border: 1px solid @surface0;
+  border-radius: 12px;
+  margin: 0 3px;
+}
+#custom-menu { color: @blue; font-size: 17px; padding: 0 14px 0 11px; margin-left: 0; }
+#window { color: @subtext; padding: 0 12px; }
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+#submap { color: @base; background: @yellow; padding: 0 12px; }
+
+#workspaces { padding: 3px; }
+#workspaces button {
+  color: @subtext; padding: 0 10px; margin: 0 1px;
+  border: none; border-radius: 9px; box-shadow: none; text-shadow: none;
+  transition: background 0.15s ease;
+}
+#workspaces button:hover { background: @surface0; }
+#workspaces button.active, #workspaces button.focused {
+  color: @base; background: linear-gradient(90deg, @mauve, @blue); font-weight: bold;
+}
+#workspaces button.urgent { color: @base; background: @red; }
+/* niri: os nomeados existem mesmo vazios; some com eles até terem janela */
+#workspaces button.empty:not(.active):not(.focused),
+#workspaces button.empty:not(.active):not(.focused) label { font-size: 0; padding: 0; margin: 0; min-width: 0; border: none; }
+
+#clock { color: @mauve; font-weight: bold; padding: 0 16px; }
+#sistema, #controles { padding: 0 4px; }
+#cpu, #memory, #bluetooth, #network, #pulseaudio, #custom-luz, #battery { padding: 0 10px; }
+#cpu { color: @blue; } #memory { color: @green; }
+#bluetooth { color: @sky; } #bluetooth.off, #bluetooth.disabled { color: @overlay0; }
+#network { color: @teal; } #network.disconnected { color: @red; }
+#pulseaudio { color: @peach; } #pulseaudio.muted { color: @overlay0; }
+#custom-luz { color: @overlay0; } #custom-luz.ligada { color: @yellow; }
+#battery { color: @green; } #battery.critical { color: @red; }
+#tray { padding: 0 10px; }
+#custom-energia { color: @red; padding: 0 14px 0 11px; margin-right: 0; }
+#custom-energia:hover { color: @base; background: @red; }
+#custom-gravando { color: @base; background: @red; border-radius: 12px; padding: 0 14px 0 12px; margin: 0 3px; font-weight: bold; }
+#custom-leitor { color: @base; background: @yellow; border-radius: 12px; padding: 0 14px 0 12px; margin: 0 3px; font-weight: bold; }

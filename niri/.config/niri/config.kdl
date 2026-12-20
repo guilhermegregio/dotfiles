@@ -1,0 +1,216 @@
+// niri: colunas que rolam na horizontal. Mesmos atalhos do Hyprland.
+input {
+    keyboard {
+        xkb {
+            // Igual ao xkb e ao dconf do gregioos: CapsLock é AltGr.
+            layout "us"
+            variant "intl"
+            options "lv3:caps_switch"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    mouse {
+        natural-scroll
+    }
+    trackball { // o MX Ergo entra aqui, não em `mouse`
+        natural-scroll
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+output "eDP-1" {
+    mode "1920x1080@144.000"
+    position x=0 y=0
+}
+output "HDMI-A-1" {
+    scale 1
+    position x=1920 y=0
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}
+
+// Intel desenha; a NVIDIA só é usada para a HDMI.
+debug {
+    render-drm-device "/dev/dri/intel-render"
+}
+
+// O módulo `wayland` do GTK engole as teclas de acento sem um método de entrada.
+environment {
+    GTK_IM_MODULE "gtk-im-context-simple"
+    QT_IM_MODULE null
+    XMODIFIERS null
+}
+
+prefer-no-csd
+hotkey-overlay { skip-at-startup; }
+screenshot-path "~/Imagens/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+layout {
+    gaps 10
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    focus-ring { off; }
+    border {
+        width 2
+        active-gradient from="#cba6f7" to="#89b4fa" angle=45
+        inactive-color "#45475a"
+    }
+}
+
+spawn-at-startup "sh" "-c" "exec swaybg -m fill -i $HOME/gregioos/wallpapers/nix01.png"
+spawn-at-startup "sh" "-c" "exec waybar -c $HOME/.config/waybar/niri.jsonc"
+spawn-at-startup "mako"
+spawn-at-startup "sh" "-c" "exec $HOME/.config/tiling/clipboard.sh iniciar"
+spawn-at-startup "/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1"
+// Bloqueia só ao suspender; não há bloqueio por inatividade.
+spawn-at-startup "sh" "-c" "exec swayidle -w before-sleep $HOME/.config/hypr/bloqueia.sh"
+
+// Nomeados para terem lugar fixo; sem nome, o niri cria e some com eles.
+workspace "term"
+workspace "code"
+workspace "web"
+workspace "notas"
+workspace "w5"
+workspace "w6"
+workspace "w7"
+workspace "w8"
+workspace "w9"
+workspace "w10"
+
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    open-on-workspace "term"
+}
+window-rule {
+    match app-id="^dev.zed.Zed$"
+    open-on-workspace "code"
+}
+window-rule {
+    match app-id="^zen"
+    match app-id="^(brave-browser|chromium-browser)$"
+    open-on-workspace "web"
+}
+window-rule {
+    match app-id="^(obsidian|md.obsidian.Obsidian)$"
+    open-on-workspace "notas"
+}
+
+// Programas de terminal abertos pelo launcher.
+window-rule {
+    match app-id="^com.gregio.tui$"
+    open-floating true
+    default-column-width { proportion 0.8; }
+    default-window-height { proportion 0.8; }
+}
+
+// Quadrinho dos atalhos (Mod+P).
+window-rule {
+    match app-id="^com.gregio.teclas$"
+    open-floating true
+    open-focused false
+    default-column-width { fixed 440; }
+    default-window-height { fixed 70; }
+    default-floating-position x=0 y=40 relative-to="bottom"
+}
+
+binds {
+    XF86LaunchA { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
+    XF86LaunchB { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
+    Mod+Return { spawn "ghostty"; }
+    Mod+D      { spawn "fuzzel"; }
+    Mod+Q      { close-window; }
+    Mod+Escape { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
+    Mod+Shift+E { spawn-sh "$HOME/.config/tiling/energia.sh"; }
+    Mod+A       { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
+    Mod+V       { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
+    Mod+Shift+V { spawn-sh "$HOME/.config/tiling/clipboard.sh limpar"; }
+
+    // Posições prontas: a janela vira flutuante. Mod+Space a devolve.
+    Mod+Ctrl+H { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 50% 100%"; }
+    Mod+Ctrl+L { spawn-sh "$HOME/.config/tiling/encaixa.sh 50% 0% 50% 100%"; }
+    Mod+Ctrl+K { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 100% 50%"; }
+    Mod+Ctrl+J { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 50% 100% 50%"; }
+    Mod+Ctrl+5 { spawn-sh "$HOME/.config/tiling/encaixa.sh 25% 25% 50% 50%"; }
+    Mod+Ctrl+8 { spawn-sh "$HOME/.config/tiling/encaixa.sh 10% 10% 80% 80%"; }
+    Mod+Ctrl+C { center-window; }
+
+    // h/l andam entre colunas; j/k entre janelas da mesma coluna.
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Alt+1 { focus-workspace "term"; }
+    Alt+Shift+1 { move-window-to-workspace "term" focus=false; }
+    Alt+2 { focus-workspace "code"; }
+    Alt+Shift+2 { move-window-to-workspace "code" focus=false; }
+    Alt+3 { focus-workspace "web"; }
+    Alt+Shift+3 { move-window-to-workspace "web" focus=false; }
+    Alt+4 { focus-workspace "notas"; }
+    Alt+Shift+4 { move-window-to-workspace "notas" focus=false; }
+    Alt+5 { focus-workspace "w5"; }
+    Alt+Shift+5 { move-window-to-workspace "w5" focus=false; }
+    Alt+6 { focus-workspace "w6"; }
+    Alt+Shift+6 { move-window-to-workspace "w6" focus=false; }
+    Alt+7 { focus-workspace "w7"; }
+    Alt+Shift+7 { move-window-to-workspace "w7" focus=false; }
+    Alt+8 { focus-workspace "w8"; }
+    Alt+Shift+8 { move-window-to-workspace "w8" focus=false; }
+    Alt+9 { focus-workspace "w9"; }
+    Alt+Shift+9 { move-window-to-workspace "w9" focus=false; }
+    Alt+0 { focus-workspace "w10"; }
+    Alt+Shift+0 { move-window-to-workspace "w10" focus=false; }
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+Z     { fullscreen-window; }
+    Mod+Space { toggle-window-floating; }
+    Mod+W     { toggle-column-tabbed-display; }
+    Mod+R     { switch-preset-column-width; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // Só do niri: empilhar na coluna ao lado e ver tudo de cima.
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+O { toggle-overview; }
+
+    // Como no Mac: 3 tela, 4 área (tecla de captura do Keychron), 5 gravar.
+    Mod+Shift+3 { screenshot-screen; }
+    Mod+Shift+4 { screenshot; }
+    Mod+Shift+5 { spawn-sh "$HOME/.config/tiling/gravar.sh"; }
+    Mod+P       { spawn-sh "$HOME/.config/tiling/teclas.sh"; }
+    Mod+Shift+P { spawn-sh "$HOME/.config/tiling/teclas.sh alterna"; }
+    Print       { screenshot; }
+    Shift+Print { screenshot-screen; }
+
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute         allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay         allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn-sh "$HOME/.config/tiling/luz-teclado.sh mais"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn-sh "$HOME/.config/tiling/luz-teclado.sh menos"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+}
