@@ -4,6 +4,141 @@
   "graph": {},
   "nodes": [
     {
+      "label": "binds.lua",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "hypr_config_hypr_binds",
+      "community": 11,
+      "community_name": "binds.lua",
+      "norm_label": "binds.lua"
+    },
+    {
+      "label": "atalho()",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "hypr_config_hypr_binds_atalho",
+      "community": 11,
+      "community_name": "binds.lua",
+      "norm_label": "atalho()"
+    },
+    {
+      "label": "executa_atalho()",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "hypr_config_hypr_binds_executa_atalho",
+      "community": 11,
+      "community_name": "binds.lua",
+      "norm_label": "executa_atalho()"
+    },
+    {
+      "label": "encaixa()",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L57",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "hypr_config_hypr_binds_encaixa",
+      "community": 11,
+      "community_name": "binds.lua",
+      "norm_label": "encaixa()"
+    },
+    {
+      "label": "redimensiona()",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L82",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "hypr_config_hypr_binds_redimensiona",
+      "community": 11,
+      "community_name": "binds.lua",
+      "norm_label": "redimensiona()"
+    },
+    {
+      "label": "hyprland.lua",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/hyprland.lua",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "hypr_config_hypr_hyprland",
+      "community": 14,
+      "community_name": "hyprland.lua",
+      "norm_label": "hyprland.lua"
+    },
+    {
+      "label": "atalhos.py",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/atalhos.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tiling_config_tiling_atalhos",
+      "community": 12,
+      "community_name": "atalhos.py",
+      "norm_label": "atalhos.py"
+    },
+    {
+      "label": "do_hyprland()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/atalhos.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "tiling_config_tiling_atalhos_do_hyprland",
+      "community": 12,
+      "community_name": "atalhos.py",
+      "norm_label": "do_hyprland()"
+    },
+    {
+      "label": "do_niri()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/atalhos.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "tiling_config_tiling_atalhos_do_niri",
+      "community": 12,
+      "community_name": "atalhos.py",
+      "norm_label": "do_niri()"
+    },
+    {
+      "label": "guia.sh",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/guia.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_guia",
+      "community": 13,
+      "community_name": "guia.sh",
+      "norm_label": "guia.sh"
+    },
+    {
+      "label": "guia.sh script",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/guia.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_guia_sh__entry",
+      "community": 13,
+      "community_name": "guia.sh",
+      "norm_label": "guia.sh script"
+    },
+    {
       "label": "install.sh",
       "file_type": "code",
       "source_file": "install.sh",
@@ -13,10 +148,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "install",
       "community": 0,
       "community_name": "install.sh",
-      "norm_label": "install.sh"
+      "norm_label": "install.sh",
+      "id": "install"
     },
     {
       "label": "install.sh script",
@@ -28,10 +163,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "install_sh__entry",
       "community": 0,
       "community_name": "install.sh",
-      "norm_label": "install.sh script"
+      "norm_label": "install.sh script",
+      "id": "install_sh__entry"
     },
     {
       "label": "init.lua",
@@ -39,10 +174,10 @@
       "source_file": "nvim/.config/nvim/init.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_init",
       "community": 1,
       "community_name": "init.lua",
-      "norm_label": "init.lua"
+      "norm_label": "init.lua",
+      "id": "nvim_config_nvim_init"
     },
     {
       "label": "autocmds.lua",
@@ -50,10 +185,10 @@
       "source_file": "nvim/.config/nvim/lua/config/autocmds.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_config_autocmds",
       "community": 2,
       "community_name": "autocmds.lua",
-      "norm_label": "autocmds.lua"
+      "norm_label": "autocmds.lua",
+      "id": "nvim_config_nvim_lua_config_autocmds"
     },
     {
       "label": "keymaps.lua",
@@ -61,10 +196,10 @@
       "source_file": "nvim/.config/nvim/lua/config/keymaps.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_config_keymaps",
       "community": 3,
       "community_name": "keymaps.lua",
-      "norm_label": "keymaps.lua"
+      "norm_label": "keymaps.lua",
+      "id": "nvim_config_nvim_lua_config_keymaps"
     },
     {
       "label": "lazy.lua",
@@ -72,10 +207,10 @@
       "source_file": "nvim/.config/nvim/lua/config/lazy.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_config_lazy",
       "community": 4,
       "community_name": "lazy.lua",
-      "norm_label": "lazy.lua"
+      "norm_label": "lazy.lua",
+      "id": "nvim_config_nvim_lua_config_lazy"
     },
     {
       "label": "options.lua",
@@ -83,10 +218,10 @@
       "source_file": "nvim/.config/nvim/lua/config/options.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_config_options",
       "community": 5,
       "community_name": "options.lua",
-      "norm_label": "options.lua"
+      "norm_label": "options.lua",
+      "id": "nvim_config_nvim_lua_config_options"
     },
     {
       "label": "conform.lua",
@@ -94,10 +229,10 @@
       "source_file": "nvim/.config/nvim/lua/plugins/conform.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_plugins_conform",
       "community": 6,
       "community_name": "conform.lua",
-      "norm_label": "conform.lua"
+      "norm_label": "conform.lua",
+      "id": "nvim_config_nvim_lua_plugins_conform"
     },
     {
       "label": "example.lua",
@@ -105,10 +240,10 @@
       "source_file": "nvim/.config/nvim/lua/plugins/example.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_plugins_example",
       "community": 7,
       "community_name": "example.lua",
-      "norm_label": "example.lua"
+      "norm_label": "example.lua",
+      "id": "nvim_config_nvim_lua_plugins_example"
     },
     {
       "label": "go.lua",
@@ -116,10 +251,10 @@
       "source_file": "nvim/.config/nvim/lua/plugins/go.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_plugins_go",
       "community": 8,
       "community_name": "go.lua",
-      "norm_label": "go.lua"
+      "norm_label": "go.lua",
+      "id": "nvim_config_nvim_lua_plugins_go"
     },
     {
       "label": "opencode.lua",
@@ -127,10 +262,10 @@
       "source_file": "nvim/.config/nvim/lua/plugins/opencode.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_plugins_opencode",
       "community": 9,
       "community_name": "opencode.lua",
-      "norm_label": "opencode.lua"
+      "norm_label": "opencode.lua",
+      "id": "nvim_config_nvim_lua_plugins_opencode"
     },
     {
       "label": "surround.lua",
@@ -138,13 +273,90 @@
       "source_file": "nvim/.config/nvim/lua/plugins/surround.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "nvim_config_nvim_lua_plugins_surround",
       "community": 10,
       "community_name": "surround.lua",
-      "norm_label": "surround.lua"
+      "norm_label": "surround.lua",
+      "id": "nvim_config_nvim_lua_plugins_surround"
     }
   ],
   "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "hypr_config_hypr_binds",
+      "target": "hypr_config_hypr_binds_atalho",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "hypr_config_hypr_binds",
+      "target": "hypr_config_hypr_binds_encaixa",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "hypr_config_hypr_binds",
+      "target": "hypr_config_hypr_binds_executa_atalho",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hypr/.config/hypr/binds.lua",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "hypr_config_hypr_binds",
+      "target": "hypr_config_hypr_binds_redimensiona",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/atalhos.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_atalhos",
+      "target": "tiling_config_tiling_atalhos_do_hyprland",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/atalhos.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_atalhos",
+      "target": "tiling_config_tiling_atalhos_do_niri",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/guia.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_guia",
+      "target": "tiling_config_tiling_guia_sh__entry",
+      "confidence_score": 1.0
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -152,11 +364,11 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "install",
-      "target": "install_sh__entry",
-      "confidence_score": 1.0
+      "target": "install_sh__entry"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1237507adb6a29cc36762cf1913610f41db8f760"
+  "built_at_commit": "aadaa8b687f8317ef7720c5820c404558ef22615"
 }
