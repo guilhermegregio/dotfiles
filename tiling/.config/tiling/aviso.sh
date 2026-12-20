@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Clique num aviso do herdr: foca o painel de origem e a janela onde ele está. Uso: aviso.sh <id do mako>
+# Clique num aviso do herdr: foca o painel de origem e a janela onde ele está.
+# Uso: aviso.sh <id do mako>, ou aviso.sh --texto <título> <corpo> (ilha).
+if [ "$1" = --texto ]; then titulo=$2; corpo=$3
+else
 id=$1
 aviso=$(makoctl list -j | jq -c --argjson i "$id" '.[] | select(.id == $i)')
 titulo=$(jq -r .summary <<<"$aviso"); corpo=$(jq -r .body <<<"$aviso")
-
 makoctl dismiss -n "$id"
+fi
 # Do notify-beep: título e começo do texto estão na fila, com o terminal.
 fila="${XDG_STATE_HOME:-$HOME/.local/state}/notify-beep/queue.jsonl"
 alvo=$(tail -n 200 "$fila" 2>/dev/null | jq -rs --arg t "$titulo" --arg c "$corpo" '
