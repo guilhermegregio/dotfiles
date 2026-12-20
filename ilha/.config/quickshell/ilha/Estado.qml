@@ -74,9 +74,10 @@ Singleton {
     // O hyprctl reload devolve a borda da config; reaplica a do tema.
     Connections { target: Hyprland; function onRawEvent(e) { if (e.name === "configreloaded") Tema.espalha() } }
 
-    // CPU e RAM, lidas só com o painel aberto
+    // CPU e RAM, para a cápsula da direita e o painel
     property real cpu: 0
     property real ram: 0
+    property real ramCheia: 0
     property var antes: null
     FileView { id: stat; path: "/proc/stat"; blockLoading: true }
     FileView { id: mem; path: "/proc/meminfo"; blockLoading: true }
@@ -88,8 +89,9 @@ Singleton {
         antes = [soma, livre]
         const m = n => parseInt(mem.text().match(new RegExp(n + ":\\s+(\\d+)"))?.[1] ?? "0")
         ram = (m("MemTotal") - m("MemAvailable")) / 1048576
+        ramCheia = ram * 1048576 / Math.max(1, m("MemTotal"))
     }
-    Timer { interval: 1500; repeat: true; triggeredOnStart: true; running: raiz.modo === "controle"; onTriggered: raiz.leSistema() }
+    Timer { interval: raiz.modo === "controle" ? 1500 : 3000; repeat: true; triggeredOnStart: true; running: true; onTriggered: raiz.leSistema() }
 
     // Música: prefere quem está tocando
     readonly property var tocador: {

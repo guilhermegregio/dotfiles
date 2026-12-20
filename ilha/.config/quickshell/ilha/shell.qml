@@ -7,6 +7,7 @@ ShellRoot {
     Variants { model: Quickshell.screens; Papel { required property var modelData; screen: modelData } }
     Variants { model: Quickshell.screens; Cantos { required property var modelData; screen: modelData } }
     Variants { model: Quickshell.screens; Fora { required property var modelData; screen: modelData } }
+    Variants { model: Quickshell.screens; Canto { required property var modelData; screen: modelData } }
     Variants { model: Quickshell.screens; Ilha { required property var modelData; screen: modelData } }
 
     // qs -c ilha ipc call ilha alternar temas (ver tiling/ilha.sh)

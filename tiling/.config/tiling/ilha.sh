@@ -28,6 +28,7 @@ exec 9>"$R/trava"; flock -n 9 || { echo "A ilha já está no ar."; exit 0; }
 rm -f "$R/manual"
 # Os temas ficam em $R: somem no fim da sessão e não afetam GNOME nem niri.
 trap 'rm -f "$R"/{ghostty,fuzzel.ini,hyprlock.conf}; pkill -USR2 ghostty' EXIT
+trap 'exit 0' TERM HUP INT # a limpeza roda também no fim da sessão
 qs -c ilha kill >/dev/null 2>&1
 pkill -x mako # só um programa pode receber os avisos
 qs -c ilha >"$R/log" 2>&1 9>&- &
