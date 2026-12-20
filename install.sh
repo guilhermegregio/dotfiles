@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 COMMON=(starship ghostty btop nvim herdr zed gh-dash television)
 MACOS=(aerospace)     # o WM é só do mac
 LINUX=()
-ASUS=(hypr niri waybar fuzzel mako tiling gtk-acentos) # sessões tiling, só nesta máquina
+ASUS=(hypr niri waybar fuzzel mako tiling gtk-acentos wallpapers) # sessões tiling, só nesta máquina
 
 pkgs=("${COMMON[@]}")
 case "$(uname -s)" in
