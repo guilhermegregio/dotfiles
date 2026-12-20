@@ -73,9 +73,14 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 -- Lugar fixo: 1 terminal, 2 editor, 3 navegadores, 4 notas, 5 APIs.
 hl.window_rule({ name = "ghostty", match = { class = "com.mitchellh.ghostty" }, workspace = "1", focus_on_activate = true })
 hl.window_rule({ name = "zed", match = { class = "dev.zed.Zed" }, workspace = "2" })
-hl.window_rule({ name = "navegadores", match = { class = "(zen.*|brave-browser|chromium-browser)" }, workspace = "3" })
+regra_navegadores = hl.window_rule({ name = "navegadores", match = { class = "(zen.*|brave-browser|chromium-browser)" }, workspace = "3" })
 hl.window_rule({ name = "obsidian", match = { class = "(obsidian|md.obsidian.Obsidian)" }, workspace = "4" })
 hl.window_rule({ name = "insomnia", match = { class = "[iI]nsomnia" }, workspace = "5" })
+
+-- Janela rápida do navegador (Super+B): flutuante, onde eu estiver. Fica desligada
+-- e só vale por um instante, no lugar da regra acima (ver binds.lua).
+regra_rapida = hl.window_rule({ name = "navegador-rapido", match = { class = "zen.*" }, float = true, center = true, size = "(monitor_w*0.75) (monitor_h*0.8)" })
+regra_rapida:set_enabled(false)
 
 -- Programas de terminal abertos pelo launcher (yazi, btop...): janela própria no
 -- workspace atual, em vez de irem para o do Ghostty.

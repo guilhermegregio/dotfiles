@@ -29,6 +29,19 @@ hl.bind(M .. "O", ilha("atalhos")) -- busca nos atalhos
 atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os apps abertos
 atalho(M .. "V", "Histórico de cópias", ilha("copias"))
 atalho(M .. "N", "Últimos avisos", ilha("avisos"))
+-- Janela rápida do Zen para validar algo. Com o Zen fechado, abre normalmente no 3:
+-- a primeira janela traz as abas da sessão.
+local function navegador_rapido(opcao)
+    return function()
+        if #hl.get_windows({ class = "zen-beta" }) > 0 then
+            regra_navegadores:set_enabled(false); regra_rapida:set_enabled(true)
+            hl.timer(function() regra_rapida:set_enabled(false); regra_navegadores:set_enabled(true) end, { timeout = 2500, type = "oneshot" })
+        end
+        hl.dispatch(run("zen-beta " .. opcao))
+    end
+end
+atalho(M .. "B", "Navegador: janela rápida", navegador_rapido("--blank-window"))
+atalho(S .. "B", "Navegador: janela anônima", navegador_rapido("--private-window"))
 atalho(M .. "C", "Painel: Wi-Fi, som, brilho, bandeja", ilha("controle"))
 atalho(M .. "T", "Trocar o tema", ilha("temas"))
 atalho(S .. "T", "Trocar o papel de parede", ilha("papeis"))

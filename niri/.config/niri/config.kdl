@@ -139,6 +139,8 @@ binds {
     XF86LaunchB { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
     Mod+Return hotkey-overlay-title="Abrir o terminal" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Abrir programas" { spawn "fuzzel"; }
+    Mod+B hotkey-overlay-title="Navegador: janela rápida" { spawn "zen-beta" "--blank-window"; }
+    Mod+Shift+B hotkey-overlay-title="Navegador: janela anônima" { spawn "zen-beta" "--private-window"; }
     Mod+Q hotkey-overlay-title="Fechar a janela" { close-window; }
     Mod+Escape hotkey-overlay-title="Bloquear a tela" { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
     Mod+Shift+E hotkey-overlay-title="Menu de energia: sair, suspender, desligar" { spawn-sh "$HOME/.config/tiling/energia.sh"; }
