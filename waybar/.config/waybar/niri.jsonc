@@ -22,7 +22,8 @@
       "app_id<org.gnome.Nautilus>": "\uf07b",
       "app_id<org.gnome.Calculator>": "\uf1ec",
       "app_id<org.gnome.Showtime>": "\uf03d",
-      "app_id<com.obsproject.Studio>": "\uf03d"
+      "app_id<com.obsproject.Studio>": "\uf03d",
+      "app_id<[iI]nsomnia>": "\uf1d8"
     }
   },
   "niri/window": {

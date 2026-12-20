@@ -23,7 +23,8 @@
       "class<org.gnome.Nautilus>": "\uf07b",
       "class<org.gnome.Calculator>": "\uf1ec",
       "class<org.gnome.Showtime>": "\uf03d",
-      "class<com.obsproject.Studio>": "\uf03d"
+      "class<com.obsproject.Studio>": "\uf03d",
+      "class<[iI]nsomnia>": "\uf1d8"
     }
   },
   "hyprland/submap": {

@@ -109,6 +109,10 @@ window-rule {
     match app-id="^(obsidian|md.obsidian.Obsidian)$"
     open-on-workspace "notas"
 }
+window-rule {
+    match app-id="^[iI]nsomnia$"
+    open-on-workspace "w5"
+}
 
 // Programas de terminal abertos pelo launcher.
 window-rule {
@@ -128,77 +132,79 @@ window-rule {
     default-floating-position x=0 y=40 relative-to="bottom"
 }
 
+// `hotkey-overlay-title` é o que aparece na busca do Mod+O (atalhos.py).
 binds {
+    Mod+O { spawn-sh "$HOME/.config/tiling/atalhos.py"; }
     XF86LaunchA { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
     XF86LaunchB { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
-    Mod+Return { spawn "ghostty"; }
-    Mod+D      { spawn "fuzzel"; }
-    Mod+Q      { close-window; }
-    Mod+Escape { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
-    Mod+Shift+E { spawn-sh "$HOME/.config/tiling/energia.sh"; }
-    Mod+A       { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
-    Mod+V       { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
-    Mod+Shift+V { spawn-sh "$HOME/.config/tiling/clipboard.sh limpar"; }
+    Mod+Return hotkey-overlay-title="Abrir o terminal" { spawn "ghostty"; }
+    Mod+D hotkey-overlay-title="Abrir programas" { spawn "fuzzel"; }
+    Mod+Q hotkey-overlay-title="Fechar a janela" { close-window; }
+    Mod+Escape hotkey-overlay-title="Bloquear a tela" { spawn-sh "$HOME/.config/hypr/bloqueia.sh"; }
+    Mod+Shift+E hotkey-overlay-title="Menu de energia: sair, suspender, desligar" { spawn-sh "$HOME/.config/tiling/energia.sh"; }
+    Mod+A hotkey-overlay-title="Ver todas as janelas abertas" { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
+    Mod+V hotkey-overlay-title="Histórico de cópias" { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
+    Mod+Shift+V hotkey-overlay-title="Apagar o histórico de cópias" { spawn-sh "$HOME/.config/tiling/clipboard.sh limpar"; }
 
     // Posições prontas: a janela vira flutuante. Mod+Space a devolve.
-    Mod+Ctrl+H { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 50% 100%"; }
-    Mod+Ctrl+L { spawn-sh "$HOME/.config/tiling/encaixa.sh 50% 0% 50% 100%"; }
-    Mod+Ctrl+K { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 100% 50%"; }
-    Mod+Ctrl+J { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 50% 100% 50%"; }
-    Mod+Ctrl+5 { spawn-sh "$HOME/.config/tiling/encaixa.sh 25% 25% 50% 50%"; }
-    Mod+Ctrl+8 { spawn-sh "$HOME/.config/tiling/encaixa.sh 10% 10% 80% 80%"; }
-    Mod+Ctrl+C { center-window; }
+    Mod+Ctrl+H hotkey-overlay-title="Janela na metade esquerda" { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 50% 100%"; }
+    Mod+Ctrl+L hotkey-overlay-title="Janela na metade direita" { spawn-sh "$HOME/.config/tiling/encaixa.sh 50% 0% 50% 100%"; }
+    Mod+Ctrl+K hotkey-overlay-title="Janela na metade de cima" { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 0% 100% 50%"; }
+    Mod+Ctrl+J hotkey-overlay-title="Janela na metade de baixo" { spawn-sh "$HOME/.config/tiling/encaixa.sh 0% 50% 100% 50%"; }
+    Mod+Ctrl+5 hotkey-overlay-title="Janela no centro, 50%" { spawn-sh "$HOME/.config/tiling/encaixa.sh 25% 25% 50% 50%"; }
+    Mod+Ctrl+8 hotkey-overlay-title="Janela no centro, 80%" { spawn-sh "$HOME/.config/tiling/encaixa.sh 10% 10% 80% 80%"; }
+    Mod+Ctrl+C hotkey-overlay-title="Centralizar a janela" { center-window; }
 
     // h/l andam entre colunas; j/k entre janelas da mesma coluna.
-    Mod+H { focus-column-left; }
-    Mod+J { focus-window-down; }
-    Mod+K { focus-window-up; }
-    Mod+L { focus-column-right; }
-    Mod+Shift+H { move-column-left; }
-    Mod+Shift+J { move-window-down; }
-    Mod+Shift+K { move-window-up; }
-    Mod+Shift+L { move-column-right; }
+    Mod+H hotkey-overlay-title="Foco na coluna da esquerda" { focus-column-left; }
+    Mod+J hotkey-overlay-title="Foco na janela de baixo" { focus-window-down; }
+    Mod+K hotkey-overlay-title="Foco na janela de cima" { focus-window-up; }
+    Mod+L hotkey-overlay-title="Foco na coluna da direita" { focus-column-right; }
+    Mod+Shift+H hotkey-overlay-title="Mover a coluna para a esquerda" { move-column-left; }
+    Mod+Shift+J hotkey-overlay-title="Mover a janela para baixo" { move-window-down; }
+    Mod+Shift+K hotkey-overlay-title="Mover a janela para cima" { move-window-up; }
+    Mod+Shift+L hotkey-overlay-title="Mover a coluna para a direita" { move-column-right; }
 
-    Alt+1 { focus-workspace "term"; }
-    Alt+Shift+1 { move-window-to-workspace "term" focus=false; }
-    Alt+2 { focus-workspace "code"; }
-    Alt+Shift+2 { move-window-to-workspace "code" focus=false; }
-    Alt+3 { focus-workspace "web"; }
-    Alt+Shift+3 { move-window-to-workspace "web" focus=false; }
-    Alt+4 { focus-workspace "notas"; }
-    Alt+Shift+4 { move-window-to-workspace "notas" focus=false; }
-    Alt+5 { focus-workspace "w5"; }
-    Alt+Shift+5 { move-window-to-workspace "w5" focus=false; }
-    Alt+6 { focus-workspace "w6"; }
-    Alt+Shift+6 { move-window-to-workspace "w6" focus=false; }
-    Alt+7 { focus-workspace "w7"; }
-    Alt+Shift+7 { move-window-to-workspace "w7" focus=false; }
-    Alt+8 { focus-workspace "w8"; }
-    Alt+Shift+8 { move-window-to-workspace "w8" focus=false; }
-    Alt+9 { focus-workspace "w9"; }
-    Alt+Shift+9 { move-window-to-workspace "w9" focus=false; }
-    Alt+0 { focus-workspace "w10"; }
-    Alt+Shift+0 { move-window-to-workspace "w10" focus=false; }
-    Mod+Tab { focus-workspace-previous; }
+    Alt+1 hotkey-overlay-title="Ir para o workspace 1" { focus-workspace "term"; }
+    Alt+Shift+1 hotkey-overlay-title="Enviar a janela para o workspace 1" { move-window-to-workspace "term" focus=false; }
+    Alt+2 hotkey-overlay-title="Ir para o workspace 2" { focus-workspace "code"; }
+    Alt+Shift+2 hotkey-overlay-title="Enviar a janela para o workspace 2" { move-window-to-workspace "code" focus=false; }
+    Alt+3 hotkey-overlay-title="Ir para o workspace 3" { focus-workspace "web"; }
+    Alt+Shift+3 hotkey-overlay-title="Enviar a janela para o workspace 3" { move-window-to-workspace "web" focus=false; }
+    Alt+4 hotkey-overlay-title="Ir para o workspace 4" { focus-workspace "notas"; }
+    Alt+Shift+4 hotkey-overlay-title="Enviar a janela para o workspace 4" { move-window-to-workspace "notas" focus=false; }
+    Alt+5 hotkey-overlay-title="Ir para o workspace 5" { focus-workspace "w5"; }
+    Alt+Shift+5 hotkey-overlay-title="Enviar a janela para o workspace 5" { move-window-to-workspace "w5" focus=false; }
+    Alt+6 hotkey-overlay-title="Ir para o workspace 6" { focus-workspace "w6"; }
+    Alt+Shift+6 hotkey-overlay-title="Enviar a janela para o workspace 6" { move-window-to-workspace "w6" focus=false; }
+    Alt+7 hotkey-overlay-title="Ir para o workspace 7" { focus-workspace "w7"; }
+    Alt+Shift+7 hotkey-overlay-title="Enviar a janela para o workspace 7" { move-window-to-workspace "w7" focus=false; }
+    Alt+8 hotkey-overlay-title="Ir para o workspace 8" { focus-workspace "w8"; }
+    Alt+Shift+8 hotkey-overlay-title="Enviar a janela para o workspace 8" { move-window-to-workspace "w8" focus=false; }
+    Alt+9 hotkey-overlay-title="Ir para o workspace 9" { focus-workspace "w9"; }
+    Alt+Shift+9 hotkey-overlay-title="Enviar a janela para o workspace 9" { move-window-to-workspace "w9" focus=false; }
+    Alt+0 hotkey-overlay-title="Ir para o workspace 10" { focus-workspace "w10"; }
+    Alt+Shift+0 hotkey-overlay-title="Enviar a janela para o workspace 10" { move-window-to-workspace "w10" focus=false; }
+    Mod+Tab hotkey-overlay-title="Voltar ao workspace anterior" { focus-workspace-previous; }
 
-    Mod+Z     { fullscreen-window; }
-    Mod+Space { toggle-window-floating; }
-    Mod+W     { toggle-column-tabbed-display; }
-    Mod+R     { switch-preset-column-width; }
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
+    Mod+Z hotkey-overlay-title="Tela cheia" { fullscreen-window; }
+    Mod+Space hotkey-overlay-title="Janela flutuante ou encaixada" { toggle-window-floating; }
+    Mod+W hotkey-overlay-title="Mostrar a coluna em abas" { toggle-column-tabbed-display; }
+    Mod+R hotkey-overlay-title="Largura da coluna: um terço, metade, dois terços" { switch-preset-column-width; }
+    Mod+Minus hotkey-overlay-title="Diminuir a largura" { set-column-width "-10%"; }
+    Mod+Equal hotkey-overlay-title="Aumentar a largura" { set-column-width "+10%"; }
 
     // Só do niri: empilhar na coluna ao lado e ver tudo de cima.
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
-    Mod+O { toggle-overview; }
+    Mod+BracketLeft hotkey-overlay-title="Empilhar na coluna da esquerda, ou tirar dela" { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="Empilhar na coluna da direita, ou tirar dela" { consume-or-expel-window-right; }
+    Mod+Shift+O hotkey-overlay-title="Ver tudo de cima" { toggle-overview; }
 
     // Como no Mac: 3 tela, 4 área (tecla de captura do Keychron), 5 gravar.
-    Mod+Shift+3 { screenshot-screen; }
-    Mod+Shift+4 { screenshot; }
-    Mod+Shift+5 { spawn-sh "$HOME/.config/tiling/gravar.sh"; }
-    Mod+P       { spawn-sh "$HOME/.config/tiling/teclas.sh"; }
-    Mod+Shift+P { spawn-sh "$HOME/.config/tiling/teclas.sh alterna"; }
+    Mod+Shift+3 hotkey-overlay-title="Print da tela inteira" { screenshot-screen; }
+    Mod+Shift+4 hotkey-overlay-title="Print de uma área" { screenshot; }
+    Mod+Shift+5 hotkey-overlay-title="Gravar a tela, ou parar" { spawn-sh "$HOME/.config/tiling/gravar.sh"; }
+    Mod+P hotkey-overlay-title="Ligar ou desligar o leitor de teclas" { spawn-sh "$HOME/.config/tiling/teclas.sh"; }
+    Mod+Shift+P hotkey-overlay-title="Esconder ou mostrar o quadrinho de teclas" { spawn-sh "$HOME/.config/tiling/teclas.sh alterna"; }
     Print       { screenshot; }
     Shift+Print { screenshot-screen; }
 

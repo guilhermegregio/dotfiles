@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Usage: guia do ambiente
+Comment=Atalhos e comandos da sessão atual
+Exec=/home/gregio/.config/tiling/guia.sh
+Icon=help-browser
+Keywords=usage;ajuda;help;atalhos;
+Categories=Utility;
