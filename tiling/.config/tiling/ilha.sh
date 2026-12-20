@@ -21,7 +21,7 @@ case "${1:-}" in
       apps) exec fuzzel ;; atalhos) exec "$T/atalhos.py" ;; janelas) exec "$T/janelas.sh" ;;
       copias) exec "$T/clipboard.sh" ;; energia) exec "$T/energia.sh" ;; avisos) exec makoctl restore ;;
       projetos) exec "$T/projetos.sh" ;; agentes) exec "$T/agentes.sh" ;; processos) exec "$T/tui.sh" btop ;; videos) exec "$T/tui.sh" fd-videos "$HOME/Vídeos" ;;
-      *) exec notify-send 'A ilha está desligada' 'Super+Shift+I religa.' ;;
+      *) exec notify-send 'A ilha está desligada' 'Super+Shift+R religa.' ;;
     esac ;;
   brilho) fala brilho; exit 0 ;;
   reserva) touch "$R/manual"; derruba; sleep 0.5; reserva; exit 0 ;;
@@ -46,4 +46,4 @@ done
 kill "$pid" 2>/dev/null
 exec 9>&- # solta a trava: a reserva não pode herdá-la, ou a ilha não religa
 reserva
-[ -e "$R/manual" ] || { sleep 1; notify-send -u critical 'A ilha parou' "A barra antiga assumiu. Super+Shift+I tenta de novo. Detalhes: $R/log"; }
+[ -e "$R/manual" ] || { sleep 1; notify-send -u critical 'A ilha parou' "A barra antiga assumiu. Super+Shift+R tenta de novo. Detalhes: $R/log"; }

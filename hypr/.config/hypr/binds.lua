@@ -31,7 +31,7 @@ atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os ap
 atalho(M .. "V", "Histórico de cópias", ilha("copias"))
 atalho(M .. "N", "Últimos avisos", ilha("avisos"))
 atalho(M .. "I", "Agentes do herdr", ilha("agentes"))
-atalho(M .. "U", "Ir ao agente que espera por mim", run("$HOME/.config/tiling/agentes.sh proximo"))
+atalho(S .. "I", "Ir ao agente que espera por mim", run("$HOME/.config/tiling/agentes.sh proximo"))
 -- O mesmo terminal, que vai e volta por cima de tudo, com o que estiver rodando nele.
 atalho(M .. "S", "Terminal que vai e volta", function()
     if #hl.get_windows({ class = "com.gregio.flutua" }) > 0 then hl.dispatch(hl.dsp.workspace.toggle_special("terminal"))
@@ -57,7 +57,7 @@ atalho(S .. "B", "Navegador: janela anônima", navegador_rapido("--private-windo
 atalho(M .. "C", "Painel: Wi-Fi, som, brilho, bandeja", ilha("controle"))
 atalho(M .. "T", "Trocar o tema", ilha("temas"))
 atalho(S .. "T", "Trocar o papel de parede", ilha("papeis"))
-atalho(S .. "I", "Religar a ilha", run("$HOME/.config/tiling/ilha.sh"))
+atalho(S .. "R", "Religar a ilha", run("$HOME/.config/tiling/ilha.sh"))
 atalho(S .. "V", "Apagar o histórico de cópias", run("qs -c ilha ipc call ilha limparCopias || $HOME/.config/tiling/clipboard.sh limpar"))
 
 for _, d in ipairs({ { "H", "left", "esquerda" }, { "J", "down", "baixo" }, { "K", "up", "cima" }, { "L", "right", "direita" } }) do
