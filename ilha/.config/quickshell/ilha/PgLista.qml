@@ -16,7 +16,10 @@ FocusScope {
         if (fonte === "avisos") Estado.tiraAviso(i.aviso)
         else { Estado.roda(["bash", "-c", "cliphist delete <<<\"$1\"", "_", i.linha]); copias = copias.filter(c => c !== i.linha) }
     }
+    property bool certo: Estado.pedeLimpar
+    Component.onDestruction: Estado.pedeLimpar = false
     function limpa() {
+        if (fonte === "copias" && !certo) { certo = true; return }
         if (fonte === "avisos") Estado.limpaAvisos(); else { Estado.roda(["cliphist", "wipe"]); copias = [] }
         Estado.fechar()
     }
@@ -34,7 +37,9 @@ FocusScope {
     readonly property var achados: itens.map((i, k) => ({ i, k, n: Math.max(Apps.pontos(i.nome, campo.text), Apps.pontos(i.tecla ?? "", campo.text) * 0.95, Apps.pontos(i.sub ?? "", campo.text) * 0.4, (i.extra && campo.text.length > 1 && i.extra.toLowerCase().includes(campo.text.toLowerCase())) ? 30 : 0) }))
         .filter(x => x.n > 0).sort((a, b) => b.n - a.n || (fonte === "apps" ? a.i.nome.localeCompare(b.i.nome) : a.k - b.k)).map(x => x.i)
     implicitWidth: 540; implicitHeight: 64 + Math.max(1, Math.min(6, achados.length)) * 50 + 8
-    function executa() { const i = achados[lista.currentIndex]; Estado.fechar(); if (i) Qt.callLater(i.faz) }
+    function executa() {
+        if (certo) { limpa(); return }
+        const i = achados[lista.currentIndex]; Estado.fechar(); if (i) Qt.callLater(i.faz) }
 
     Process {
         running: p.fonte === "atalhos"; command: ["hyprctl", "binds", "-j"]
@@ -56,17 +61,17 @@ FocusScope {
     Icone { x: 22; y: 21; text: "\uf002"; color: Tema.fraco }
     Texto {
         id: limpar; visible: p.apaga && p.itens.length > 0
-        anchors { right: parent.right; rightMargin: 22 } y: 22; font.pixelSize: 12; color: ml.containsMouse ? Tema.acento : Tema.fraco; text: "Limpar tudo"
+        anchors { right: parent.right; rightMargin: 22 } y: 22; font.pixelSize: 12; color: p.certo ? Tema.atual.cores[0] : ml.containsMouse ? Tema.acento : Tema.fraco; text: p.certo ? "Apagar todas? Enter confirma" : "Limpar tudo"
         MouseArea { id: ml; anchors { fill: parent; margins: -8 } hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: p.limpa() }
     }
     TextInput {
         id: campo; focus: true
-        x: 52; y: 18; width: parent.width - (limpar.visible ? 160 : 76); height: 24; clip: true
+        x: 52; y: 18; width: parent.width - (limpar.visible ? limpar.implicitWidth + 90 : 76); height: 24; clip: true
         color: Tema.texto; font.family: Tema.fonte; font.pixelSize: 16; selectionColor: Tema.acento; verticalAlignment: TextInput.AlignVCenter
-        onTextChanged: lista.currentIndex = 0
+        onTextChanged: { lista.currentIndex = 0; p.certo = false }
         Keys.priority: Keys.BeforeItem
         Keys.onDeletePressed: e => { if (!p.apaga) { e.accepted = false; return } if (e.modifiers & Qt.ControlModifier) p.limpa(); else { const i = lista.currentIndex; p.remove(p.achados[i]); lista.currentIndex = Math.min(i, p.achados.length - 1) } }
-        Keys.onDownPressed: lista.incrementCurrentIndex(); Keys.onUpPressed: lista.decrementCurrentIndex()
+        Keys.onDownPressed: { p.certo = false; lista.incrementCurrentIndex() } Keys.onUpPressed: { p.certo = false; lista.decrementCurrentIndex() }
         Keys.onReturnPressed: p.executa(); Keys.onEnterPressed: p.executa(); Keys.onEscapePressed: Estado.fechar()
         Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: ({ apps: "Buscar programas…", atalhos: "Buscar atalhos…", janelas: "Buscar janelas…", avisos: "Buscar avisos…", copias: "Buscar no que você copiou…" })[p.fonte] }
     }
@@ -79,7 +84,7 @@ FocusScope {
         delegate: Item {
             id: li; required property var modelData; required property int index
             width: lista.width; height: 50
-            MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onPositionChanged: lista.currentIndex = li.index; onClicked: { lista.currentIndex = li.index; p.executa() } }
+            MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onPositionChanged: lista.currentIndex = li.index; onClicked: { lista.currentIndex = li.index; p.certo = false; p.executa() } }
             IconImage { id: ic; visible: !!li.modelData.icone; x: 18; anchors.verticalCenter: parent.verticalCenter; implicitSize: 28; source: li.modelData.icone ?? ""; asynchronous: true }
             Column {
                 x: li.modelData.icone ? 58 : 20; width: parent.width - x - (tc.visible ? tc.width + 24 : 16) - (bx.visible ? 30 : 0); anchors.verticalCenter: parent.verticalCenter

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Só na sessão com a ilha: o fuzzel com as cores do tema atual.
+c=$XDG_RUNTIME_DIR/ilha/fuzzel.ini
+[ -f "$c" ] && exec /run/current-system/sw/bin/fuzzel --config "$c" "$@"
+exec /run/current-system/sw/bin/fuzzel "$@"

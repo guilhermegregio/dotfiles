@@ -17,6 +17,10 @@ Singleton {
     property string telaAtiva: ""
     readonly property string visivel: modo !== "" ? modo : passageiro !== "" ? passageiro : mouse ? "midia" : "repouso"
 
+    // Largura da cápsula: prova, para a ilha.sh, de que ela está mesmo desenhada.
+    property real largura: 0
+    // Pede confirmação ao abrir as cópias por Super+Shift+V.
+    property bool pedeLimpar: false
     function alternar(m: string): void {
         if (modo === m) { fechar(); return }
         telaAtiva = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : Quickshell.screens[0].name
@@ -66,6 +70,26 @@ Singleton {
             }
         }
     }
+
+    // O hyprctl reload devolve a borda da config; reaplica a do tema.
+    Connections { target: Hyprland; function onRawEvent(e) { if (e.name === "configreloaded") Tema.espalha() } }
+
+    // CPU e RAM, lidas só com o painel aberto
+    property real cpu: 0
+    property real ram: 0
+    property var antes: null
+    FileView { id: stat; path: "/proc/stat"; blockLoading: true }
+    FileView { id: mem; path: "/proc/meminfo"; blockLoading: true }
+    function leSistema(): void {
+        stat.reload(); mem.reload()
+        const v = stat.text().split("\n")[0].trim().split(/\s+/).slice(1, 8).map(Number)
+        const soma = v.reduce((a, b) => a + b, 0), livre = v[3] + v[4]
+        if (antes && soma > antes[0]) cpu = 1 - (livre - antes[1]) / (soma - antes[0])
+        antes = [soma, livre]
+        const m = n => parseInt(mem.text().match(new RegExp(n + ":\\s+(\\d+)"))?.[1] ?? "0")
+        ram = (m("MemTotal") - m("MemAvailable")) / 1048576
+    }
+    Timer { interval: 1500; repeat: true; triggeredOnStart: true; running: raiz.modo === "controle"; onTriggered: raiz.leSistema() }
 
     // Música: prefere quem está tocando
     readonly property var tocador: {

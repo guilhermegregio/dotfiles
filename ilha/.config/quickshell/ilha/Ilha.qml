@@ -44,6 +44,7 @@ PanelWindow {
         width: folha.item ? folha.item.implicitWidth : 110
         height: folha.item ? folha.item.implicitHeight : 30
         radius: Math.min(height / 2, 26)
+        onWidthChanged: Estado.largura = width
         // A mola é o que dá a sensação de "ilha": passa um pouco e volta.
         Behavior on width { NumberAnimation { duration: 420; easing.type: Easing.OutBack; easing.overshoot: 0.7 } }
         Behavior on height { NumberAnimation { duration: 420; easing.type: Easing.OutBack; easing.overshoot: 0.7 } }

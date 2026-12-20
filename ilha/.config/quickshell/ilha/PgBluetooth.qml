@@ -9,6 +9,7 @@ Item {
             width: parent.width; height: 40
             Botao { implicitWidth: 36; implicitHeight: 36; icone: "\uf060"; tam: 13; onClicou: Estado.modo = "controle" }
             Texto { anchors.centerIn: parent; text: "Bluetooth"; font.pixelSize: 15; font.weight: Font.DemiBold }
+            Botao { anchors.right: parent.right; implicitWidth: 36; implicitHeight: 36; icone: "\uf067"; tam: 13; onClicou: { Estado.fechar(); Estado.roda([Quickshell.env("HOME") + "/.config/tiling/tui.sh", "bluetui"]) } }
         }
         Repeater {
             model: ScriptModel { values: Bluetooth.devices.values.filter(d => d.paired).sort((a, b) => b.connected - a.connected || a.name.localeCompare(b.name)) }

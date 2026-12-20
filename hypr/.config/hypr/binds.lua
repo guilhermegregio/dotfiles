@@ -3,6 +3,8 @@ local M = "SUPER + "
 local S = "SUPER + SHIFT + "
 local run = hl.dsp.exec_cmd
 
+local ilha = function(p) return run("$HOME/.config/tiling/ilha.sh abre " .. p) end
+
 -- Atalho com descrição: aparece na busca do Super+O (atalhos.py), que também o
 -- executa. Sem descrição, use hl.bind direto e ele fica fora da lista.
 local acoes = {}
@@ -19,14 +21,19 @@ function executa_atalho(descricao)
 end
 
 atalho(M .. "Return", "Abrir o terminal", run("ghostty"))
-atalho(M .. "D", "Abrir programas", run("fuzzel"))
+atalho(M .. "D", "Abrir programas", ilha("apps"))
 atalho(M .. "Q", "Fechar a janela", hl.dsp.window.close())
 atalho(M .. "Escape", "Bloquear a tela", run("$HOME/.config/hypr/bloqueia.sh"))
-atalho(S .. "E", "Menu de energia: sair, suspender, desligar", run("$HOME/.config/tiling/energia.sh"))
-hl.bind(M .. "O", run("$HOME/.config/tiling/atalhos.py")) -- busca nos atalhos
-atalho(M .. "A", "Ver todas as janelas abertas", run("$HOME/.config/tiling/janelas.sh")) -- todos os apps abertos
-atalho(M .. "V", "Histórico de cópias", run("$HOME/.config/tiling/clipboard.sh"))
-atalho(S .. "V", "Apagar o histórico de cópias", run("$HOME/.config/tiling/clipboard.sh limpar"))
+atalho(S .. "E", "Menu de energia: sair, suspender, desligar", ilha("energia"))
+hl.bind(M .. "O", ilha("atalhos")) -- busca nos atalhos
+atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os apps abertos
+atalho(M .. "V", "Histórico de cópias", ilha("copias"))
+atalho(M .. "N", "Últimos avisos", ilha("avisos"))
+atalho(M .. "C", "Painel: Wi-Fi, som, brilho, bandeja", ilha("controle"))
+atalho(M .. "T", "Trocar o tema", ilha("temas"))
+atalho(S .. "T", "Trocar o papel de parede", ilha("papeis"))
+atalho(S .. "I", "Religar a ilha", run("$HOME/.config/tiling/ilha.sh"))
+atalho(S .. "V", "Apagar o histórico de cópias", run("qs -c ilha ipc call ilha limparCopias || $HOME/.config/tiling/clipboard.sh limpar"))
 
 for _, d in ipairs({ { "H", "left", "esquerda" }, { "J", "down", "baixo" }, { "K", "up", "cima" }, { "L", "right", "direita" } }) do
     atalho(M .. d[1], "Foco na janela: " .. d[3], hl.dsp.focus({ direction = d[2] }))
@@ -43,8 +50,8 @@ atalho(M .. "Z", "Tela cheia", hl.dsp.window.fullscreen())
 atalho(M .. "Space", "Janela flutuante ou encaixada", hl.dsp.window.float({ action = "toggle" }))
 atalho(M .. "E", "Trocar a divisão: lado a lado ou empilhada", hl.dsp.layout("togglesplit"))
 -- Keychron: F3 (janelas) e F4 (grade), com a fileira de cima em modo mídia.
-hl.bind("XF86LaunchA", run("$HOME/.config/tiling/janelas.sh"))
-hl.bind("XF86LaunchB", run("$HOME/.config/tiling/clipboard.sh"))
+hl.bind("XF86LaunchA", ilha("janelas"))
+hl.bind("XF86LaunchB", ilha("copias"))
 
 -- Abas, como o `tabbed` do i3. Super+H/L também passa por elas antes de sair do grupo.
 atalho(M .. "W", "Criar ou desfazer grupo em abas", hl.dsp.group.toggle())
@@ -99,8 +106,8 @@ local sem_folga = false
 atalho(M .. "G", "Tirar ou devolver os espaços entre janelas", function()
     sem_folga = not sem_folga
     hl.config({
-        general = { gaps_in = sem_folga and 0 or 5, gaps_out = sem_folga and 0 or 10, border_size = sem_folga and 1 or 2 },
-        decoration = { rounding = sem_folga and 0 or 8 },
+        general = { gaps_in = sem_folga and 0 or 6, gaps_out = sem_folga and 0 or 14 },
+        decoration = { rounding = sem_folga and 0 or 18 },
     })
 end)
 
@@ -126,5 +133,5 @@ hl.bind("XF86AudioNext", run("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", run("playerctl previous"), { locked = true })
 hl.bind("XF86KbdBrightnessUp", run("$HOME/.config/tiling/luz-teclado.sh mais"), { locked = true })
 hl.bind("XF86KbdBrightnessDown", run("$HOME/.config/tiling/luz-teclado.sh menos"), { locked = true })
-hl.bind("XF86MonBrightnessUp", run("brightnessctl set 5%+"), sempre)
-hl.bind("XF86MonBrightnessDown", run("brightnessctl set 5%-"), sempre)
+hl.bind("XF86MonBrightnessUp", run("brightnessctl -q set 5%+; $HOME/.config/tiling/ilha.sh brilho"), sempre)
+hl.bind("XF86MonBrightnessDown", run("brightnessctl -q set 5%-; $HOME/.config/tiling/ilha.sh brilho"), sempre)

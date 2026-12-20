@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Networking
+import Quickshell.Services.SystemTray
+import Quickshell.Services.UPower
 import Quickshell.Widgets
 Item {
     id: p
@@ -67,6 +69,37 @@ Item {
         }
         Barra { nome: "Tela"; Deslizante { width: parent.width; icone: "\uf185"; valor: Estado.brilho; onMoveu: v => Estado.poeBrilho(v) } }
         Barra { nome: "Som"; Deslizante { width: parent.width; icone: Estado.mudo ? "\uf026" : "\uf028"; apagado: Estado.mudo; valor: Estado.volume; onMoveu: v => Estado.poeVolume(v) } }
+        component Medida: Rectangle {
+            id: md; property string icone; property string valor; property color cor: Tema.texto; signal clicou()
+            width: ml.implicitWidth + 26; height: 32; radius: 16; color: mm.containsMouse ? Tema.cartao2 : Tema.cartao
+            MouseArea { id: mm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: md.clicou() }
+            Row { id: ml; anchors.centerIn: parent; spacing: 8
+                Icone { text: md.icone; font.pixelSize: 13; color: md.cor; anchors.verticalCenter: parent.verticalCenter }
+                Texto { text: md.valor; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter } }
+        }
+        Row {
+            spacing: 8
+            function btop() { Estado.fechar(); Estado.roda([p.tiling + "tui.sh", "btop"]) }
+            Medida { icone: "\uf2db"; cor: Tema.atual.cores[3]; valor: Math.round(Estado.cpu * 100) + "%"; onClicou: parent.btop() }
+            Medida { icone: "\uefc5"; cor: Tema.atual.cores[1]; valor: Estado.ram.toFixed(1) + " GB"; onClicou: parent.btop() }
+            Medida { visible: UPower.displayDevice.isLaptopBattery; icone: UPower.onBattery ? "\uf241" : "\uf1e6"; cor: Tema.atual.cores[2]; valor: Math.round(UPower.displayDevice.percentage * 100) + "%" }
+            Repeater {
+                model: SystemTray.items
+                Rectangle {
+                    id: bj; required property var modelData
+                    width: 32; height: 32; radius: 16; color: mb.containsMouse ? Tema.cartao2 : Tema.cartao
+                    IconImage { anchors.centerIn: parent; implicitSize: 16; source: bj.modelData.icon }
+                    MouseArea {
+                        id: mb; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
+                        onClicked: m => {
+                            const i = bj.modelData
+                            if (i.hasMenu && (m.button === Qt.RightButton || i.onlyMenu)) { const q = bj.mapToItem(null, 0, bj.height); i.display(bj.QsWindow.window, q.x, q.y) }
+                            else { i.activate(); Estado.fechar() }
+                        }
+                    }
+                }
+            }
+        }
         Rectangle { width: parent.width; height: 1; color: Tema.cartao2 }
         Item {
             width: parent.width; height: 16
