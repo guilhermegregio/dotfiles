@@ -61,7 +61,7 @@ hl.config({
             col = { active = "rgba(cba6f7ff)", inactive = "rgba(313244ff)" },
         },
     },
-    misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
+    misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, key_press_enables_dpms = true, mouse_move_enables_dpms = true }, -- a tela apagada no bloqueio religa sozinha
 })
 
 hl.curve("rapida", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
