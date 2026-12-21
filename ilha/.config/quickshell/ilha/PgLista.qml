@@ -4,7 +4,7 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Widgets
 // Busca única: programas, atalhos, janelas, projetos, agentes, avisos e cópias.
-// Nos programas também faz conta (120*1,08) e busca na web (? termo).
+// Nos programas também faz conta (120*1,08), busca na web (? termo), pacotes (nix: termo) e opções do NixOS (nixo: termo).
 // Nos dois últimos, Delete remove o item e Ctrl+Delete limpa tudo.
 FocusScope {
     id: p
@@ -67,8 +67,41 @@ FocusScope {
         } catch (_) { return null }
     }
     function web(t) { return { nome: t, sub: "Buscar na web", icone: Apps.icone("zen-beta"), faz: () => Estado.abreSite("https://www.google.com/search?q=" + encodeURIComponent(t)) } }
+    // Pacotes do Nix, pelo índice do search.nixos.org. Enquanto a resposta não é do
+    // termo digitado, a lista fica apagada e o Enter não vale.
+    readonly property var nix: { const m = fonte === "apps" ? campo.text.match(/^\s*nix(o?):(.*)$/i) : null; return m ? { opcoes: m[1] !== "", termo: m[2].trim() } : null }
+    readonly property string nixTermo: nix && !nix.opcoes && nix.termo.length > 1 ? nix.termo : ""
+    property string nixFeito: ""
+    property var nixAchados: []
+    property bool nixErro: false
+    readonly property bool buscando: nixTermo !== "" && nixTermo !== nixFeito
+    onNixTermoChanged: if (nixTermo !== "") espera.restart(); else espera.stop()
+    Timer { id: espera; interval: 350; onTriggered: { if (!p.buscando) return; if (leNix.running) { restart(); return } leNix.termo = p.nixTermo; leNix.running = true } }
+    Process {
+        id: leNix; property string termo: ""
+        command: ["timeout", "10", "nh", "search", "--json", "--limit", "20", "packages", "--", termo]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { p.nixAchados = JSON.parse(text).results; p.nixErro = false } catch (_) { p.nixAchados = []; p.nixErro = true }
+                p.nixFeito = leNix.termo; lista.currentIndex = 0
+            }
+        }
+    }
+    function siteNix(tipo, t) { return "https://search.nixos.org/" + tipo + "?channel=unstable&query=" + encodeURIComponent(t) }
+    function abreNix(tipo, t, sub) { const u = siteNix(tipo, t); return { nome: t, sub, icone: Apps.icone("zen-beta"), site: u, faz: () => Estado.abreSite(u) } }
+    function pacote(a) {
+        const n = a.package_attr_name, tiling = casa + "/.config/tiling/"
+        return { nome: n, sub: a.package_description ?? "", tecla: a.package_pversion ?? "", site: siteNix("packages", n),
+            faz: m => Estado.roda(m & Qt.ControlModifier ? [tiling + "tui.sh", tiling + "nix-testa.sh", n] : ["wl-copy", "--", n]) }
+    }
     readonly property var achados: {
         if (fonte !== "apps") return filtrados
+        if (nix) {
+            if (nix.opcoes) return nix.termo ? [abreNix("options", nix.termo, "Opções do NixOS, no search.nixos.org")] : []
+            if (nixTermo === "") return []
+            if (nixAchados.length > 0) return nixAchados.map(pacote)
+            return buscando ? [] : [abreNix("packages", nixTermo, nixErro ? "A busca falhou. Abrir no search.nixos.org" : "Nenhum pacote. Abrir no search.nixos.org")]
+        }
         const t = campo.text.trim(), r = conta(t)
         if (t.startsWith("?")) return t.length > 1 ? [web(t.slice(1).trim())] : []
         if (r !== null) return [{ nome: r, sub: "Enter copia o resultado", tecla: "=", faz: () => Estado.roda(["wl-copy", "--", r]) }]
@@ -79,6 +112,7 @@ FocusScope {
     implicitWidth: 540; implicitHeight: 64 + Math.max(1, Math.min(6, achados.length)) * 50 + 8 + (dica.visible ? 26 : 0)
     function executa(m) {
         if (certo) { limpa(); return }
+        if (buscando) return
         const i = achados[lista.currentIndex]; Estado.fechar(); if (i) Qt.callLater(i.faz, m ?? 0) }
 
     Process {
@@ -129,16 +163,20 @@ FocusScope {
         color: Tema.texto; font.family: Tema.fonte; font.pixelSize: 16; selectionColor: Tema.acento; verticalAlignment: TextInput.AlignVCenter
         onTextChanged: { lista.currentIndex = 0; p.certo = false }
         Keys.priority: Keys.BeforeItem
+        Keys.onPressed: e => { // Ctrl+O: a página do pacote
+            const i = p.achados[lista.currentIndex]
+            if (e.key !== Qt.Key_O || !(e.modifiers & Qt.ControlModifier) || !i || !i.site || p.buscando) return
+            e.accepted = true; const u = i.site; Estado.fechar(); Estado.abreSite(u) }
         Keys.onDeletePressed: e => { if (!p.apaga) { e.accepted = false; return } if (e.modifiers & Qt.ControlModifier) p.limpa(); else { const i = lista.currentIndex; p.remove(p.achados[i]); lista.currentIndex = Math.min(i, p.achados.length - 1) } }
         Keys.onDownPressed: { p.certo = false; lista.incrementCurrentIndex() } Keys.onUpPressed: { p.certo = false; lista.decrementCurrentIndex() }
         Keys.onReturnPressed: e => p.executa(e.modifiers); Keys.onEnterPressed: e => p.executa(e.modifiers); Keys.onEscapePressed: Estado.fechar()
-        Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: ({ apps: "Programa, conta ou ? busca na web…", atalhos: "Buscar atalhos…", janelas: "Buscar janelas…", avisos: "Buscar avisos…", copias: "Buscar no que você copiou…", projetos: "Abrir projeto…", agentes: "Ir para um agente…" })[p.fonte] }
+        Texto { anchors.fill: parent; visible: campo.text === ""; font.pixelSize: 16; color: Tema.fraco; text: ({ apps: "Programa, conta, ? web ou nix: pacote…", atalhos: "Buscar atalhos…", janelas: "Buscar janelas…", avisos: "Buscar avisos…", copias: "Buscar no que você copiou…", projetos: "Abrir projeto…", agentes: "Ir para um agente…" })[p.fonte] }
     }
     Rectangle { x: 14; y: 56; width: parent.width - 28; height: 1; color: Tema.cartao2 }
-    Texto { visible: p.achados.length === 0; x: 52; y: 76; text: campo.text !== "" ? "Nada encontrado" : p.fonte === "avisos" ? "Nenhum aviso" : "Nada por aqui"; color: Tema.fraco }
+    Texto { visible: p.achados.length === 0; x: 52; y: 76; text: p.buscando ? "Buscando…" : p.nix && p.nix.termo.length < 2 ? (p.nix.opcoes ? "Digite uma opção do NixOS" : "Digite o nome de um pacote") : campo.text !== "" ? "Nada encontrado" : p.fonte === "avisos" ? "Nenhum aviso" : "Nada por aqui"; color: Tema.fraco }
     ListView {
         id: lista; x: 8; y: 64; width: parent.width - 16; height: parent.height - 72 - (dica.visible ? 26 : 0); clip: true
-        model: p.achados; highlightMoveDuration: 140; boundsBehavior: Flickable.StopAtBounds
+        opacity: p.buscando ? 0.4 : 1; model: p.achados; highlightMoveDuration: 140; boundsBehavior: Flickable.StopAtBounds
         highlight: Rectangle { radius: 16; color: Tema.cartao2; Rectangle { x: 4; width: 3; height: 22; radius: 2; color: Tema.acento; anchors.verticalCenter: parent.verticalCenter } }
         delegate: Item {
             id: li; required property var modelData; required property int index
@@ -162,6 +200,6 @@ FocusScope {
             }
         }
     }
-    Texto { id: dica; visible: p.fonte === "projetos"; x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco
-        text: "Enter terminal   ·   Ctrl+Enter herdr   ·   Shift+Enter Zed   ·   Ctrl+Shift+Enter nvim" }
+    Texto { id: dica; visible: p.fonte === "projetos" || (p.nixTermo !== "" && p.nixAchados.length > 0); x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco
+        text: p.fonte !== "projetos" ? "Enter copia o nome   ·   Ctrl+Enter testa no terminal   ·   Ctrl+O abre no site" : "Enter terminal   ·   Ctrl+Enter herdr   ·   Shift+Enter Zed   ·   Ctrl+Shift+Enter nvim" }
 }
