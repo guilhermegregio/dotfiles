@@ -4,15 +4,60 @@
   "graph": {},
   "nodes": [
     {
+      "label": "nix-testa.sh",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/nix-testa.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_nix_testa",
+      "community": 17,
+      "community_name": "nix-testa.sh",
+      "norm_label": "nix-testa.sh"
+    },
+    {
+      "label": "nix-testa.sh script",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/nix-testa.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_nix_testa_sh__entry",
+      "community": 17,
+      "community_name": "nix-testa.sh",
+      "norm_label": "nix-testa.sh script"
+    },
+    {
+      "label": "NIXPKGS_ALLOW_UNFREE",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/nix-testa.sh",
+      "source_location": "L7",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree",
+      "community": 17,
+      "community_name": "nix-testa.sh",
+      "norm_label": "nixpkgs_allow_unfree"
+    },
+    {
       "label": "binds.lua",
       "file_type": "code",
       "source_file": "hypr/.config/hypr/binds.lua",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "binds.lua"
+      "norm_label": "binds.lua",
+      "id": "hypr_config_hypr_binds"
     },
     {
       "label": "atalho()",
@@ -21,10 +66,10 @@
       "source_location": "L11",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_atalho",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "atalho()"
+      "norm_label": "atalho()",
+      "id": "hypr_config_hypr_binds_atalho"
     },
     {
       "label": "executa_atalho()",
@@ -33,10 +78,10 @@
       "source_location": "L18",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_executa_atalho",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "executa_atalho()"
+      "norm_label": "executa_atalho()",
+      "id": "hypr_config_hypr_binds_executa_atalho"
     },
     {
       "label": "navegador_rapido()",
@@ -45,10 +90,10 @@
       "source_location": "L44",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_navegador_rapido",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "navegador_rapido()"
+      "norm_label": "navegador_rapido()",
+      "id": "hypr_config_hypr_binds_navegador_rapido"
     },
     {
       "label": "abre_site()",
@@ -57,10 +102,10 @@
       "source_location": "L54",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_abre_site",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "abre_site()"
+      "norm_label": "abre_site()",
+      "id": "hypr_config_hypr_binds_abre_site"
     },
     {
       "label": "encaixa()",
@@ -69,10 +114,10 @@
       "source_location": "L89",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_encaixa",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "encaixa()"
+      "norm_label": "encaixa()",
+      "id": "hypr_config_hypr_binds_encaixa"
     },
     {
       "label": "redimensiona()",
@@ -81,10 +126,10 @@
       "source_location": "L114",
       "_callable": true,
       "_origin": "ast",
-      "id": "hypr_config_hypr_binds_redimensiona",
       "community": 11,
       "community_name": "binds.lua",
-      "norm_label": "redimensiona()"
+      "norm_label": "redimensiona()",
+      "id": "hypr_config_hypr_binds_redimensiona"
     },
     {
       "label": "ilha.sh",
@@ -96,10 +141,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "ilha.sh"
+      "norm_label": "ilha.sh",
+      "id": "tiling_config_tiling_ilha"
     },
     {
       "label": "ilha.sh script",
@@ -111,10 +156,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha_sh__entry",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "ilha.sh script"
+      "norm_label": "ilha.sh script",
+      "id": "tiling_config_tiling_ilha_sh__entry"
     },
     {
       "label": "fala()",
@@ -126,10 +171,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha_fala",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "fala()"
+      "norm_label": "fala()",
+      "id": "tiling_config_tiling_ilha_fala"
     },
     {
       "label": "reserva()",
@@ -141,10 +186,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha_reserva",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "reserva()"
+      "norm_label": "reserva()",
+      "id": "tiling_config_tiling_ilha_reserva"
     },
     {
       "label": "derruba()",
@@ -156,10 +201,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha_derruba",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "derruba()"
+      "norm_label": "derruba()",
+      "id": "tiling_config_tiling_ilha_derruba"
     },
     {
       "label": "sai_reserva()",
@@ -171,10 +216,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_ilha_sai_reserva",
       "community": 16,
       "community_name": "ilha.sh",
-      "norm_label": "sai_reserva()"
+      "norm_label": "sai_reserva()",
+      "id": "tiling_config_tiling_ilha_sai_reserva"
     },
     {
       "label": "projetos.sh",
@@ -470,15 +515,37 @@
   ],
   "links": [
     {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/nix-testa.sh",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_nix_testa",
+      "target": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/nix-testa.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_nix_testa",
+      "target": "tiling_config_tiling_nix_testa_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
       "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_abre_site",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_abre_site"
     },
     {
       "relation": "contains",
@@ -487,9 +554,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_atalho",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_atalho"
     },
     {
       "relation": "contains",
@@ -498,9 +565,9 @@
       "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_encaixa",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_encaixa"
     },
     {
       "relation": "contains",
@@ -509,9 +576,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_executa_atalho",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_executa_atalho"
     },
     {
       "relation": "contains",
@@ -520,9 +587,9 @@
       "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_navegador_rapido",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_navegador_rapido"
     },
     {
       "relation": "contains",
@@ -531,9 +598,9 @@
       "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds",
-      "target": "hypr_config_hypr_binds_redimensiona",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_redimensiona"
     },
     {
       "relation": "calls",
@@ -543,9 +610,9 @@
       "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "hypr_config_hypr_binds_abre_site",
-      "target": "hypr_config_hypr_binds_navegador_rapido",
-      "confidence_score": 1.0
+      "target": "hypr_config_hypr_binds_navegador_rapido"
     },
     {
       "relation": "defines",
@@ -554,9 +621,9 @@
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha",
-      "target": "tiling_config_tiling_ilha_derruba",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_derruba"
     },
     {
       "relation": "defines",
@@ -565,9 +632,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha",
-      "target": "tiling_config_tiling_ilha_fala",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_fala"
     },
     {
       "relation": "defines",
@@ -576,9 +643,9 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha",
-      "target": "tiling_config_tiling_ilha_reserva",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_reserva"
     },
     {
       "relation": "defines",
@@ -587,9 +654,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha",
-      "target": "tiling_config_tiling_ilha_sai_reserva",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_sai_reserva"
     },
     {
       "relation": "contains",
@@ -598,9 +665,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha",
-      "target": "tiling_config_tiling_ilha_sh__entry",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_sh__entry"
     },
     {
       "relation": "calls",
@@ -610,9 +677,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha_sh__entry",
-      "target": "tiling_config_tiling_ilha_derruba",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_derruba"
     },
     {
       "relation": "calls",
@@ -622,9 +689,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha_sh__entry",
-      "target": "tiling_config_tiling_ilha_fala",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_fala"
     },
     {
       "relation": "calls",
@@ -634,9 +701,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha_sh__entry",
-      "target": "tiling_config_tiling_ilha_reserva",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_reserva"
     },
     {
       "relation": "calls",
@@ -646,9 +713,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_ilha_sh__entry",
-      "target": "tiling_config_tiling_ilha_sai_reserva",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_ilha_sai_reserva"
     },
     {
       "relation": "defines",
@@ -752,5 +819,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a57921e629919f266b05608b492572513f40da8d"
+  "built_at_commit": "77873c94fb2b5fa8844a1035136e5b08f75688df"
 }
