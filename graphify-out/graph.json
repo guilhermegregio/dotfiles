@@ -4,6 +4,47 @@
   "graph": {},
   "nodes": [
     {
+      "label": "bloqueia.sh",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/bloqueia.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "hypr_config_hypr_bloqueia",
+      "community": 18,
+      "community_name": "bloqueia.sh",
+      "norm_label": "bloqueia.sh"
+    },
+    {
+      "label": "bloqueia.sh script",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/bloqueia.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "hypr_config_hypr_bloqueia_sh__entry",
+      "community": 18,
+      "community_name": "bloqueia.sh",
+      "norm_label": "bloqueia.sh script"
+    },
+    {
+      "label": "hyprland.lua",
+      "file_type": "code",
+      "source_file": "hypr/.config/hypr/hyprland.lua",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "hypr_config_hypr_hyprland",
+      "community": 14,
+      "community_name": "hyprland.lua",
+      "norm_label": "hyprland.lua"
+    },
+    {
       "label": "nix-testa.sh",
       "file_type": "code",
       "source_file": "tiling/.config/tiling/nix-testa.sh",
@@ -13,10 +54,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_nix_testa",
       "community": 17,
       "community_name": "nix-testa.sh",
-      "norm_label": "nix-testa.sh"
+      "norm_label": "nix-testa.sh",
+      "id": "tiling_config_tiling_nix_testa"
     },
     {
       "label": "nix-testa.sh script",
@@ -28,10 +69,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_nix_testa_sh__entry",
       "community": 17,
       "community_name": "nix-testa.sh",
-      "norm_label": "nix-testa.sh script"
+      "norm_label": "nix-testa.sh script",
+      "id": "tiling_config_tiling_nix_testa_sh__entry"
     },
     {
       "label": "NIXPKGS_ALLOW_UNFREE",
@@ -43,10 +84,10 @@
         "kind": "code"
       },
       "_origin": "ast",
-      "id": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree",
       "community": 17,
       "community_name": "nix-testa.sh",
-      "norm_label": "nixpkgs_allow_unfree"
+      "norm_label": "nixpkgs_allow_unfree",
+      "id": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree"
     },
     {
       "label": "binds.lua",
@@ -327,17 +368,6 @@
       "id": "tiling_config_tiling_guia_pager"
     },
     {
-      "label": "hyprland.lua",
-      "file_type": "code",
-      "source_file": "hypr/.config/hypr/hyprland.lua",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "hyprland.lua",
-      "norm_label": "hyprland.lua",
-      "id": "hypr_config_hypr_hyprland"
-    },
-    {
       "label": "atalhos.py",
       "file_type": "code",
       "source_file": "tiling/.config/tiling/atalhos.py",
@@ -515,15 +545,26 @@
   ],
   "links": [
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hypr/.config/hypr/bloqueia.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "hypr_config_hypr_bloqueia",
+      "target": "hypr_config_hypr_bloqueia_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "tiling/.config/tiling/nix-testa.sh",
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_nix_testa",
-      "target": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_nix_testa_nixpkgs_allow_unfree"
     },
     {
       "relation": "contains",
@@ -532,9 +573,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "tiling_config_tiling_nix_testa",
-      "target": "tiling_config_tiling_nix_testa_sh__entry",
-      "confidence_score": 1.0
+      "target": "tiling_config_tiling_nix_testa_sh__entry"
     },
     {
       "relation": "contains",
@@ -819,5 +860,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "77873c94fb2b5fa8844a1035136e5b08f75688df"
+  "built_at_commit": "fc659c6db514248bc66406193f66ab24bd4ff951"
 }
