@@ -42,7 +42,7 @@
       "label": "navegador_rapido()",
       "file_type": "code",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L44",
+      "source_location": "L45",
       "_callable": true,
       "_origin": "ast",
       "id": "hypr_config_hypr_binds_navegador_rapido",
@@ -54,7 +54,7 @@
       "label": "abre_site()",
       "file_type": "code",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L54",
+      "source_location": "L55",
       "_callable": true,
       "_origin": "ast",
       "id": "hypr_config_hypr_binds_abre_site",
@@ -66,7 +66,7 @@
       "label": "encaixa()",
       "file_type": "code",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L89",
+      "source_location": "L90",
       "_callable": true,
       "_origin": "ast",
       "id": "hypr_config_hypr_binds_encaixa",
@@ -78,7 +78,7 @@
       "label": "redimensiona()",
       "file_type": "code",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L114",
+      "source_location": "L115",
       "_callable": true,
       "_origin": "ast",
       "id": "hypr_config_hypr_binds_redimensiona",
@@ -541,6 +541,171 @@
       "community": 28,
       "community_name": "clipboard.sh",
       "norm_label": "clipboard.sh script"
+    },
+    {
+      "label": "conteudo.sh",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "conteudo.sh"
+    },
+    {
+      "label": "conteudo.sh script",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_sh__entry",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "conteudo.sh script"
+    },
+    {
+      "label": "aviso()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L13",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_aviso",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "aviso()"
+    },
+    {
+      "label": "limpa()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L31",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_limpa",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "limpa()"
+    },
+    {
+      "label": "achar()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L44",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_achar",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "achar()"
+    },
+    {
+      "label": "resolve()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L54",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_resolve",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "resolve()"
+    },
+    {
+      "label": "texto()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L63",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_texto",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "texto()"
+    },
+    {
+      "label": "linhas()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L64",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_linhas",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "linhas()"
+    },
+    {
+      "label": "curto()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L65",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_curto",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "curto()"
+    },
+    {
+      "label": "falha()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L66",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_falha",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "falha()"
+    },
+    {
+      "label": "nome()",
+      "file_type": "code",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L108",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "tiling_config_tiling_conteudo_nome",
+      "community": 38,
+      "community_name": "conteudo.sh",
+      "norm_label": "nome()"
     },
     {
       "label": "editar.sh",
@@ -1406,7 +1571,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "hypr_config_hypr_binds",
@@ -1428,7 +1593,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast",
       "source": "hypr_config_hypr_binds",
@@ -1450,7 +1615,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast",
       "source": "hypr_config_hypr_binds",
@@ -1461,7 +1626,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "hypr_config_hypr_binds",
@@ -1473,7 +1638,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "hypr/.config/hypr/binds.lua",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "hypr_config_hypr_binds_abre_site",
@@ -1692,6 +1857,200 @@
       "_origin": "ast",
       "source": "tiling_config_tiling_clipboard",
       "target": "tiling_config_tiling_clipboard_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_achar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_aviso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_curto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_falha",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_limpa",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_linhas",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_nome",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_resolve",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo",
+      "target": "tiling_config_tiling_conteudo_texto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_sh__entry",
+      "target": "tiling_config_tiling_conteudo_aviso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_sh__entry",
+      "target": "tiling_config_tiling_conteudo_falha",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L71",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_sh__entry",
+      "target": "tiling_config_tiling_conteudo_resolve",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L83",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_sh__entry",
+      "target": "tiling_config_tiling_conteudo_texto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L66",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_falha",
+      "target": "tiling_config_tiling_conteudo_aviso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_resolve",
+      "target": "tiling_config_tiling_conteudo_achar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "tiling/.config/tiling/conteudo.sh",
+      "source_location": "L110",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "tiling_config_tiling_conteudo_nome",
+      "target": "tiling_config_tiling_conteudo_curto",
       "confidence_score": 1.0
     },
     {
@@ -2397,5 +2756,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "bb0e5ac7249cc9d8098bdb8f21eed1cef285a41d"
+  "built_at_commit": "d9721f011014d269f9095cc0accb1eea4ea3cf2e"
 }

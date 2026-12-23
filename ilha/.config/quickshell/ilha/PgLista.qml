@@ -5,7 +5,8 @@ import Quickshell.Hyprland
 import Quickshell.Widgets
 // Busca única: programas, atalhos, janelas, projetos, agentes, avisos e cópias.
 // Nos programas também faz conta (120*1,08), busca na web (? termo), pacotes (nix: termo) e opções do NixOS (nixo: termo).
-// Nos dois últimos, Delete remove o item e Ctrl+Delete limpa tudo.
+// Nos dois últimos, Delete remove o item e Ctrl+Delete limpa tudo. Nas cópias, um
+// caminho ou link aceita Ctrl+Enter (conteúdo, ou abre o link) e Shift+Enter (abre).
 FocusScope {
     id: p
     property string fonte: "apps"
@@ -20,7 +21,7 @@ FocusScope {
         ["avisos", "notificacoes notification"], ["print", "screenshot captura foto"], ["gravar", "gravacao video record"], ["energia", "power reiniciar reboot shutdown logout"],
         ["bloquear", "lock senha"], ["terminal", "ghostty console"], ["janelas abertas", "windows apps"], ["painel", "wifi bluetooth volume configuracoes control center ram cpu"],
         ["programas", "launcher apps aplicativos menu"], ["espacos", "gap gaps"], ["flutuante", "float floating"], ["tela cheia", "fullscreen maximizar"],
-        ["encerrar", "matar kill processo porta port task manager travado"], ["agente", "herdr claude ia bloqueado esperando"], ["vai e volta", "scratchpad terminal quake"], ["projeto", "pasta code repo repositorio ghostty branch worktree"], ["video", "filme mp4 fd-videos gravacoes assistir"], ["navegador", "zen browser aba privada incognito private web internet"], ["teclas", "keys showkeys"], ["grupo", "tabs abas"], ["redimensionar", "resize tamanho"], ["ilha", "barra bar"], ["foco", "focus"], ["workspace", "area de trabalho"]
+        ["encerrar", "matar kill processo porta port task manager travado"], ["agente", "herdr claude ia bloqueado esperando"], ["vai e volta", "scratchpad terminal quake"], ["projeto", "pasta code repo repositorio ghostty branch worktree"], ["video", "filme mp4 fd-videos gravacoes assistir"], ["conteudo do caminho", "path arquivo file texto colar link url abrir copiar"], ["navegador", "zen browser aba privada incognito private web internet"], ["teclas", "keys showkeys"], ["grupo", "tabs abas"], ["redimensionar", "resize tamanho"], ["ilha", "barra bar"], ["foco", "focus"], ["workspace", "area de trabalho"]
     ]
     function outros(d) { const l = Apps.limpa(d); return sinonimos.filter(s => l.includes(s[0])).map(s => s[1]).join(" ") }
     readonly property bool apaga: fonte === "avisos" || fonte === "copias"
@@ -50,8 +51,11 @@ FocusScope {
                 cor: a.peso === 0 ? Tema.atual.cores[0] : a.peso === 1 ? Tema.atual.cores[1] : a.peso === 2 ? Tema.acento : Tema.fraco, faz: () => Estado.roda([foca, "foca", a.id]) }))
         }
         if (fonte === "copias") return copias.map(c => {
-            const t = c.slice(c.indexOf("\t") + 1), img = t.match(/^\[\[ binary data (.+) \]\]$/)
-            return { nome: img ? "Imagem" : t.trim(), sub: img ? img[1] : "", linha: c, faz: () => Estado.roda(["bash", "-c", "cliphist decode <<<\"$1\" | wl-copy", "_", c]) }
+            const t = c.slice(c.indexOf("\t") + 1), img = t.match(/^\[\[ binary data (.+) \]\]$/), s = t.trim().replace(/^["']/, "")
+            // Pela prévia, que corta em 100 caracteres; o conteudo.sh lê o item inteiro.
+            const tipo = img ? "" : /^https?:\/\//i.test(s) ? "link" : /^(?:(?:[MADRCU?!]{1,2}|modified:|modificado:|new file:|novo arquivo:)\s+)?["']?(~\/|file:\/\/\/|\/[\w.@-]|[\w.@-]+\/\S*\.\w+)/.test(s) ? "caminho" : "", acao = casa + "/.config/tiling/conteudo.sh"
+            return { nome: img ? "Imagem" : t.trim(), sub: img ? img[1] : "", tecla: tipo, linha: c,
+                faz: m => Estado.roda(tipo && (m & (Qt.ControlModifier | Qt.ShiftModifier)) ? [acao, m & Qt.ControlModifier ? "copia" : "abre", c] : ["bash", "-c", "cliphist decode <<<\"$1\" | wl-copy", "_", c]) }
         })
         return DesktopEntries.applications.values.filter(e => !e.noDisplay).map(e => ({ nome: e.name, sub: e.comment || e.genericName, extra: e.keywords.join(" "), icone: Quickshell.iconPath(e.icon, "application-x-executable"),
             faz: () => e.runInTerminal ? Estado.roda([Quickshell.env("HOME") + "/.config/tiling/tui.sh", ...e.command]) : e.execute() }))
@@ -200,6 +204,6 @@ FocusScope {
             }
         }
     }
-    Texto { id: dica; visible: p.fonte === "projetos" || (p.nixTermo !== "" && p.nixAchados.length > 0); x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco
-        text: p.fonte !== "projetos" ? "Enter copia o nome   ·   Ctrl+Enter testa no terminal   ·   Ctrl+O abre no site" : "Enter terminal   ·   Ctrl+Enter herdr   ·   Shift+Enter Zed   ·   Ctrl+Shift+Enter nvim" }
+    Texto { id: dica; visible: p.fonte === "projetos" || (p.nixTermo !== "" && p.nixAchados.length > 0) || (p.fonte === "copias" && !p.certo && p.achados.some(i => i.tecla)); x: 22; anchors { bottom: parent.bottom; bottomMargin: 12 } font.pixelSize: 11; color: Tema.fraco
+        text: p.fonte === "copias" ? "Caminho: Ctrl+Enter copia o conteúdo · Shift+Enter abre   ·   Link: Ctrl+Enter abre" : p.fonte !== "projetos" ? "Enter copia o nome   ·   Ctrl+Enter testa no terminal   ·   Ctrl+O abre no site" : "Enter terminal   ·   Ctrl+Enter herdr   ·   Shift+Enter Zed   ·   Ctrl+Shift+Enter nvim" }
 }

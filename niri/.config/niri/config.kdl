@@ -131,6 +131,7 @@ binds {
     Mod+Shift+E hotkey-overlay-title="Menu de energia: sair, suspender, desligar" { spawn-sh "$HOME/.config/tiling/energia.sh"; }
     Mod+A hotkey-overlay-title="Ver todas as janelas abertas" { spawn-sh "$HOME/.config/tiling/janelas.sh"; }
     Mod+V hotkey-overlay-title="Histórico de cópias" { spawn-sh "$HOME/.config/tiling/clipboard.sh"; }
+    Mod+Ctrl+V hotkey-overlay-title="Copiar o conteúdo do caminho copiado, ou abrir o link" { spawn-sh "$HOME/.config/tiling/conteudo.sh copia"; }
     Mod+Shift+V hotkey-overlay-title="Apagar o histórico de cópias" { spawn-sh "$HOME/.config/tiling/clipboard.sh limpar"; }
 
     // Posições prontas: a janela vira flutuante. Mod+Space a devolve.

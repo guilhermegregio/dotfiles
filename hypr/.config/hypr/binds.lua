@@ -29,6 +29,7 @@ atalho(S .. "E", "Menu de energia: sair, suspender, desligar", ilha("energia"))
 hl.bind(M .. "O", ilha("atalhos")) -- busca nos atalhos
 atalho(M .. "A", "Ver todas as janelas abertas", ilha("janelas")) -- todos os apps abertos
 atalho(M .. "V", "Histórico de cópias", ilha("copias"))
+atalho(M .. "CTRL + V", "Copiar o conteúdo do caminho copiado, ou abrir o link", run("$HOME/.config/tiling/conteudo.sh copia"))
 atalho(M .. "N", "Últimos avisos", ilha("avisos"))
 atalho(M .. "I", "Agentes do herdr", ilha("agentes"))
 atalho(S .. "I", "Ir ao agente que espera por mim", run("$HOME/.config/tiling/agentes.sh proximo"))

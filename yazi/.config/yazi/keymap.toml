@@ -1,0 +1,5 @@
+# Teclas a mais, antes das padrão do yazi.
+[[mgr.prepend_keymap]]
+on = ["c", "t"]
+run = 'shell -- "$HOME/.config/tiling/conteudo.sh" arquivos %s' # %s: o yazi não preenche o "$@" depois de outros argumentos
+desc = "Copiar o conteúdo dos arquivos (texto, ou a imagem)"
